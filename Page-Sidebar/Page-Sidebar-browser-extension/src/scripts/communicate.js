@@ -28,21 +28,19 @@ To view a copy of this license, visit http://creativecommons.org/licenses/GPL/2.
 
 /* global navigation */
 if(window.top !== window && window.parent === window.top){
-	chrome.runtime.sendMessage({name: "sidepanelopen"}, (b) => {
-		if(b){
-			const origin = chrome.runtime.getURL("");
-			let iframeId = null;
+	const origin = chrome.runtime.getURL("");
+	let iframeId = null;
 
-			const sendNavigateMessage = () => {
-				if(iframeId){
-					top.postMessage({method: "navigate", href: location.href, iframeId}, origin);
-				}
-			};
+	const sendNavigateMessage = () => {
+		if(iframeId){
+			top.postMessage({method: "navigate", href: location.href, iframeId}, origin);
+		}
+	};
 
-			addEventListener("hashchange", sendNavigateMessage);
-			addEventListener("load", sendNavigateMessage);
-			addEventListener("popstate", sendNavigateMessage);
-			addEventListener("message", (e) => {
+	addEventListener("hashchange", sendNavigateMessage);
+	addEventListener("load", sendNavigateMessage);
+	addEventListener("popstate", sendNavigateMessage);
+	addEventListener("message", (e) => {
 				// console.log("Received message:", e.data.method);
 				if(e.data?.method === "setIframeId"){
 					iframeId = e.data.iframeId;
@@ -70,7 +68,7 @@ if(window.top !== window && window.parent === window.top){
 						top.postMessage({method: "complete", href, iframeId}, origin);
 					}
 				}else if(e.data?.method === "changeZoomScale"){
-					document.body.style.zoom = e.data.zoom;
+					applyPageZoom(e.data.zoom);
 				}else if(e.data?.method === "goBackWebpage"){
 					window.history.back();
 				}else if(e.data?.method === "goNextWebpage"){
@@ -94,12 +92,32 @@ if(window.top !== window && window.parent === window.top){
 				}else if(e.data?.method == "goOpenAllInCurrentPanel"){
 					openallcurrentpanel();
 				}
-			});
-
-			// Initial send navigate message on script load
-			sendNavigateMessage();
-		}
 	});
+
+	// Initial send navigate message on script load
+	sendNavigateMessage();
+}
+
+function applyPageZoom(zoomvalue){
+	var dozoom = function(){
+		if(!document.body){ return false; }
+		if("zoom" in document.body.style){
+			// All modern web browsers
+			document.body.style.zoom = zoomvalue;
+		}else{
+			// Fallback for browsers without CSS zoom support (e.g. Firefox before version 126)
+			document.body.style.transformOrigin = "0 0";
+			document.body.style.transform = zoomvalue == 1 ? "" : "scale(" + zoomvalue + ")";
+			document.body.style.width = (100 / zoomvalue) + "%";
+		}
+		return true;
+	};
+	if(!dozoom()){
+		// the body is not ready yet, retry until it exists
+		var bodyInterval = window.setInterval(function(){
+			if(dozoom()){ window.clearInterval(bodyInterval); }
+		}, 100);
+	}
 }
 
 function toggleMuteOn(){

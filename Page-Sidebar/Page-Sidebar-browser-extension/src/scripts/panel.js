@@ -112,9 +112,9 @@ function updateZoomLevel(){
 	var newvalue = parseFloat(zoomLevel / 100);
 	var iframes = document.getElementById("webcontent").getElementsByTagName("iframe");
 
-	// Loop through all iframes and send the message to each
+	// Loop through all iframes and set the zoom scale on each iframe element
 	for(var i = 0; i < iframes.length; i++){
-		iframes[i].contentWindow.postMessage({method: "changeZoomScale", zoom: newvalue}, "*");
+		iframes[i].style.zoom = newvalue;
 	}
 }
 
@@ -427,11 +427,15 @@ function init(){
 	zoomInButton.addEventListener("click", () => {
 		zoomLevel = parseInt(zoomLevel) + parseInt(step);
 		updateZoomLevel();
+		// save the zoom level for the next time the panel opens
+		chrome.storage.sync.set({"currentzoom": zoomLevel});
 	});
 
 	zoomOutButton.addEventListener("click", () => {
 		zoomLevel = parseInt(zoomLevel) - parseInt(step);
 		updateZoomLevel();
+		// save the zoom level for the next time the panel opens
+		chrome.storage.sync.set({"currentzoom": zoomLevel});
 	});
 
 	collapseHandle = document.getElementById("collapse-handle");
@@ -454,7 +458,7 @@ function init(){
 		refreshPanel.classList.toggle("collapsed");
 	});
 
-	chrome.storage.sync.get(["firstDate", "optionskipremember", "navtop", "navbottom", "navhidden", "typepanelzone", "typepanelcustom", "typepanellasttime", "websitestartname", "websitelasttime", "searchgoogle", "searchbing", "searchduckduckgo", "searchbaidu", "searchyandex", "opentab", "opencopy", "opennonebookmarks", "openbrowserbookmarks", "openquickbookmarks", "websitename1", "websiteurl1", "websitename2", "websiteurl2", "websitename3", "websiteurl3", "websitename4", "websiteurl4", "websitename5", "websiteurl5", "websitename6", "websiteurl6", "websitename7", "websiteurl7", "websitename8", "websiteurl8", "websitename9", "websiteurl9", "websitename10", "websiteurl10", "googlesidepanel", "zoom", "defaultzoom", "step", "multipletabs", "multivalues", "navbuttons", "gobutton", "typehomezone", "typehomecustom", "websitehomepagename", "preventclose", "dragnewtab", "mutetab", "searchyahoo", "search360", "searchsogou", "searchchatgpt", "searchgemini", "searchwikipedia", "disablehorizontalscroll", "openallnewtab", "refreshtime", "autorefresh", "showrefreshpanel", "zoomvisible"], function(items){
+	chrome.storage.sync.get(["firstDate", "optionskipremember", "navtop", "navbottom", "navhidden", "typepanelzone", "typepanelcustom", "typepanellasttime", "websitestartname", "websitelasttime", "searchgoogle", "searchbing", "searchduckduckgo", "searchbaidu", "searchyandex", "opentab", "opencopy", "opennonebookmarks", "openbrowserbookmarks", "openquickbookmarks", "websitename1", "websiteurl1", "websitename2", "websiteurl2", "websitename3", "websiteurl3", "websitename4", "websiteurl4", "websitename5", "websiteurl5", "websitename6", "websiteurl6", "websitename7", "websiteurl7", "websitename8", "websiteurl8", "websitename9", "websiteurl9", "websitename10", "websiteurl10", "googlesidepanel", "zoom", "defaultzoom", "step", "multipletabs", "multivalues", "navbuttons", "gobutton", "typehomezone", "typehomecustom", "websitehomepagename", "preventclose", "dragnewtab", "mutetab", "searchyahoo", "search360", "searchsogou", "searchchatgpt", "searchgemini", "searchwikipedia", "disablehorizontalscroll", "openallnewtab", "refreshtime", "autorefresh", "showrefreshpanel", "zoomvisible", "currentzoom"], function(items){
 		searchgoogle = items["searchgoogle"]; if(searchgoogle == null){ searchgoogle = true; }
 		googlesidepanel = items["googlesidepanel"]; if(googlesidepanel == null){ googlesidepanel = true; }
 		searchbing = items["searchbing"]; if(searchbing == null){ searchbing = false; }
@@ -543,8 +547,17 @@ function init(){
 				document.getElementById("zoombar").className = "zoom-panel collapsed";
 			}
 		}
-		zoomLevel = parseInt(defaultzoom);
-		zoomLevelDisplay.textContent = defaultzoom + "%";
+		// use the last saved zoom level, otherwise the default zoom setting
+		if(items["currentzoom"] != null){
+			zoomLevel = parseInt(items["currentzoom"]);
+		}else{
+			zoomLevel = parseInt(defaultzoom);
+		}
+		zoomLevelDisplay.textContent = zoomLevel + "%";
+		// apply the zoom on the iframes, because they are already created before the zoom level is read
+		if(zoom == true && zoomLevel != 100){
+			updateZoomLevel();
+		}
 		//---
 
 		if(searchgoogle){
@@ -1120,6 +1133,9 @@ function createiframe(url){
 	iframe.src = url;
 	iframe.allow = "camera; clipboard-read; clipboard-write; fullscreen; microphone; geolocation";
 	iframe.className = "hidden";
+	if(zoomLevel != 100){
+		iframe.style.zoom = parseFloat(zoomLevel / 100);
+	}
 	webcontent.appendChild(iframe);
 }
 // End tabs functions
@@ -1893,6 +1909,8 @@ chrome.runtime.onMessage.addListener(function(request){
 			zoomLevelDisplay.textContent = defaultzoom + "%";
 			zoomLevel = parseInt(defaultzoom);
 			updateZoomLevel();
+			// the user changed the default zoom setting, so reset the manual zoom level
+			chrome.storage.sync.set({"currentzoom": zoomLevel});
 		});
 	}else if(request.msg == "settypepanelzone"){
 		chrome.storage.sync.get(["typepanelzone"], function(items){
