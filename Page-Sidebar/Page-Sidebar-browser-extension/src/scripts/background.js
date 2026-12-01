@@ -741,6 +741,10 @@ function installation(){
 	}
 }
 
+const extensionInitiatorDomain = exbrowser === "firefox"
+	? new URL(chrome.runtime.getURL("")).hostname
+	: chrome.runtime.id;
+
 function createCspRule(removeCSP){
 	const responseHeaders = [
 		{header: "frame-options", operation: "remove"},
@@ -758,7 +762,7 @@ function createCspRule(removeCSP){
 		},
 		condition: {
 			urlFilter: "|*://*/*",
-			initiatorDomains: [chrome.runtime.id],
+			initiatorDomains: [extensionInitiatorDomain],
 			resourceTypes: ["sub_frame"]
 		}
 	};
@@ -780,7 +784,7 @@ function createUserAgentRule(userAgentString){
 		},
 		condition: {
 			urlFilter: "|*://*/*",
-			initiatorDomains: [chrome.runtime.id],
+			initiatorDomains: [extensionInitiatorDomain],
 			resourceTypes: ["sub_frame"]
 		}
 	};
