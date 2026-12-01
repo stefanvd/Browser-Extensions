@@ -486,6 +486,21 @@ function init(){
 		showrefreshpanel = items["showrefreshpanel"]; if(showrefreshpanel == null){ showrefreshpanel = false; }
 		zoomvisible = items["zoomvisible"]; if(zoomvisible == null){ zoomvisible = true; }
 
+		typepanelzone = items.typepanelzone; if(typepanelzone == null)typepanelzone = true;
+		typepanelcustom = items.typepanelcustom; if(typepanelcustom == null)typepanelcustom = false;
+		typepanellasttime = items.typepanellasttime; if(typepanellasttime == null)typepanellasttime = false;
+		websitestartname = items.websitestartname; if(websitestartname == null)websitestartname = "https://www.google.com";
+		websitelasttime = items.websitelasttime; if(websitelasttime == null)websitelasttime = "https://www.google.com";
+
+		if(multipletabs == true && typepanelcustom == true){
+			// multiple tabs: start the first tab on the custom URL
+			if(multivalues.length > 0){
+				multivalues[0]["note"] = websitestartname;
+			}else{
+				multivalues = [{"note": websitestartname}];
+			}
+		}
+
 		// show the tab strip bar or not
 		applyStyles(multipletabs);
 
@@ -620,12 +635,6 @@ function init(){
 			firstmonth = true;
 		}
 
-
-		typepanelzone = items.typepanelzone; if(typepanelzone == null)typepanelzone = true;
-		typepanelcustom = items.typepanelcustom; if(typepanelcustom == null)typepanelcustom = false;
-		typepanellasttime = items.typepanellasttime; if(typepanellasttime == null)typepanellasttime = false;
-		websitestartname = items.websitestartname; if(websitestartname == null)websitestartname = "https://www.google.com";
-		websitelasttime = items.websitelasttime; if(websitelasttime == null)websitelasttime = "https://www.google.com";
 
 		if(multipletabs != true){
 			// only for single tab
