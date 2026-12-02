@@ -163,6 +163,8 @@
     "changelog": {"message": "Changelog"},
     "titelprint": {"message": "Print"},
     "desprint": {"message": "Show the print button"},
+    "printfailed": {"message": "The note could not be prepared for printing."},
+    "printempty": {"message": "Nothing to print. Close this tab and try printing from Note Sidebar again."},
     "donatepromotext": {"message": "If you can make a donation of any amount, I'd appreciate it immensely!"},
     "titelpassword": {"message": "Password"},
     "despassword": {"message": "Lock your notes with a pasword"},

@@ -1,0 +1,50 @@
+/*
+//================================================
+
+Note Sidebar
+Simple note sidebar which can be used to write a note, record thoughts, to-do list, meeting notes, etc.
+Copyright (C) 2026 Stefan vd
+www.stefanvd.net
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+
+To view a copy of this license, visit http://creativecommons.org/licenses/GPL/2.0/
+
+//================================================
+*/
+
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#111;font-family:Arial,Helvetica,sans-serif}
+.print-toolbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.print-toolbar-inner{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.print-page-title{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.print-now{border:0;border-radius:6px;background:#1a73e8;color:#fff;cursor:pointer;font-size:14px;padding:8px 18px}
+.print-now:hover{background:#1765cc}
+.print-error{max-width:820px;margin:24px auto;padding:16px 20px;background:#fff3cd;border:1px solid #ffda6a;border-radius:8px;font-size:14px;line-height:1.5}
+.print-content{max-width:820px;margin:24px auto 48px;padding:40px 48px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:12pt;line-height:1.55;overflow-wrap:break-word}
+.print-content.plain-text{white-space:pre-wrap}
+.print-content h1,.print-content h2,.print-content h3{line-height:1.25}
+.print-content pre{white-space:pre-wrap;font-family:inherit}
+.print-content blockquote{margin-left:0;padding-left:16px;border-left:4px solid #ccc;color:#444}
+.print-content table{border-collapse:collapse;width:100%}
+.print-content th,.print-content td{border:1px solid #999;padding:4px 6px}
+@page{margin:2cm}
+@media print{
+body{background:#fff}
+.print-toolbar,.print-error{display:none!important}
+.print-content{max-width:none;margin:0;padding:0;background:#fff;box-shadow:none}
+}

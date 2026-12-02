@@ -542,6 +542,65 @@ function getDownloadFileName(noteText){
 	return name.substring(0, 100) + ".txt";
 }
 
+function getPrintStorageArea(){
+	if(chrome.storage.session){
+		return chrome.storage.session;
+	}
+	return chrome.storage.local;
+}
+
+function writePrintJob(printJobId, printJob, storageArea, callback){
+	var printItem = {};
+	printItem[printJobId] = printJob;
+	storageArea.set(printItem, function(){
+		if(chrome.runtime.lastError){
+			if(storageArea !== chrome.storage.local){
+				writePrintJob(printJobId, printJob, chrome.storage.local, callback);
+				return;
+			}
+			callback(false, storageArea);
+			return;
+		}
+		callback(true, storageArea);
+	});
+}
+
+function openPrintJob(){
+	var notecontent;
+	var printformat = "plain";
+	if(plaintext == true){
+		notecontent = maintext.value;
+	}else if(richtext == true){
+		notecontent = powertext.innerHTML;
+		printformat = "rich";
+	}else{
+		notecontent = "";
+	}
+
+	var printJobId = "printjob-" + Date.now() + "-" + Math.floor(Math.random() * 1000000);
+	var printJob = {
+		"content": notecontent,
+		"format": printformat,
+		"title": getDownloadFileName(notecontent).replace(/\.txt$/, ""),
+		"created": Date.now()
+	};
+
+	writePrintJob(printJobId, printJob, getPrintStorageArea(), function(success, storageArea){
+		if(!success){
+			showWarning(chrome.i18n.getMessage("titelprint"), chrome.i18n.getMessage("printfailed"));
+			return;
+		}
+
+		var printUrl = chrome.runtime.getURL("print.html?job=" + encodeURIComponent(printJobId));
+		chrome.tabs.create({"url": printUrl, "active": true}, function(){
+			if(chrome.runtime.lastError){
+				storageArea.remove(printJobId, function(){});
+				showWarning(chrome.i18n.getMessage("titelprint"), chrome.i18n.getMessage("printfailed"));
+			}
+		});
+	});
+}
+
 function removeTab(){
 	var continueremove = false;
 	if(preventclose == true){
@@ -916,7 +975,7 @@ function init(){
 		backgroundimage = items["backgroundimage"]; if(backgroundimage == null){ backgroundimage = false; }
 		backgroundsource = items["backgroundsource"]; if(backgroundsource == null){ backgroundsource = 0; }
 		backgroundsize = items["backgroundsize"]; if(backgroundsize == null){ backgroundsize = 150; }
-		printicon = items["print"]; if(printicon == null){ printicon = false; }
+		printicon = items["print"]; if(printicon == null){ printicon = true; }
 		password = items["password"]; if(password == null){ password = false; }
 		enterpassword = items["enterpassword"]; if(enterpassword == null){ enterpassword = ""; }
 		richtext = items["richtext"]; if(richtext == null){ richtext = false; }
@@ -1246,7 +1305,7 @@ function init(){
 	});
 
 	document.getElementById("printtext").addEventListener("click", () => {
-		print();
+		openPrintJob();
 	});
 
 	document.getElementById("findtext").addEventListener("click", () => {
