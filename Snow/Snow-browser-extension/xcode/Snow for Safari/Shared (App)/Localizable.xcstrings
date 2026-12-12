@@ -464,6 +464,7 @@
       }
     },
     "© 2025 Stefan vd" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -616,6 +617,12 @@
           }
         }
       }
+    },
+    "© 2026 Stefan vd" : {
+
+    },
+    "A knock-knock reaction game" : {
+
     },
     "About" : {
       "localizations" : {
@@ -1694,6 +1701,9 @@
           }
         }
       }
+    },
+    "Celebrate the new year" : {
+
     },
     "Checking extension status…" : {
       "localizations" : {
@@ -2774,6 +2784,7 @@
       }
     },
     "Date Today" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -2926,6 +2937,9 @@
           }
         }
       }
+    },
+    "Decorate a tree for the holidays" : {
+
     },
     "Developer Website" : {
       "localizations" : {
@@ -3237,6 +3251,7 @@
       }
     },
     "Download the free Full Screen Safari extension to get your web page, image, or video in full screen. Try it yourself! via @Stefanvd  %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -3389,6 +3404,9 @@
           }
         }
       }
+    },
+    "Download the free Snow Safari extension to let it snow on all web pages. Try it yourself! via @Stefanvd  %@" : {
+
     },
     "Easy to set this up" : {
       "localizations" : {
@@ -3703,6 +3721,7 @@
 
     },
     "Explore" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4010,7 +4029,11 @@
         }
       }
     },
+    "Featured" : {
+
+    },
     "FREE Full Screen Safari extension" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4163,6 +4186,9 @@
           }
         }
       }
+    },
+    "FREE Snow Safari extension" : {
+
     },
     "Full Screen" : {
       "extractionState" : "stale",
@@ -4320,6 +4346,7 @@
       }
     },
     "Full Screen for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -4627,6 +4654,9 @@
           }
         }
       }
+    },
+    "Games" : {
+
     },
     "GitHub" : {
       "localizations" : {
@@ -5091,6 +5121,7 @@
       }
     },
     "Hard Disk" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -5246,6 +5277,7 @@
       "shouldTranslate" : false
     },
     "Hello Office" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -5863,6 +5895,7 @@
       }
     },
     "Home Tab for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -7262,6 +7295,7 @@
       }
     },
     "Make a Donation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -7570,6 +7604,7 @@
       }
     },
     "My Christmas Tree" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -7725,6 +7760,7 @@
       "shouldTranslate" : false
     },
     "My Lunar New Year" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -8186,6 +8222,9 @@
           }
         }
       }
+    },
+    "No apps match “%@”" : {
+
     },
     "No Internet Connection" : {
       "localizations" : {
@@ -8653,7 +8692,11 @@
     "On the Snow Options page, you can customize the winter snow experience to suit your preferred style." : {
 
     },
+    "Open app page: %@" : {
+
+    },
     "Open app page: Date Today" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -8807,10 +8850,8 @@
         }
       }
     },
-    "Open app page: Full Screen for Safari" : {
-
-    },
     "Open app page: Hard Disk" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -8965,6 +9006,7 @@
       }
     },
     "Open app page: Hello Office" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9119,6 +9161,7 @@
       }
     },
     "Open app page: Home Tab for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9273,6 +9316,7 @@
       }
     },
     "Open app page: My Christmas Tree" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9427,6 +9471,7 @@
       }
     },
     "Open app page: My Lunar New Year" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9581,6 +9626,7 @@
       }
     },
     "Open app page: Sunrise" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9735,6 +9781,7 @@
       }
     },
     "Open app page: The Canada Race" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -9889,6 +9936,7 @@
       }
     },
     "Open app page: Traffic Blinker" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -10043,6 +10091,7 @@
       }
     },
     "Open app page: Turn Off the Lights for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -10197,6 +10246,7 @@
       }
     },
     "Open app page: Zoom for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -12968,6 +13018,9 @@
         }
       }
     },
+    "Safari Extensions" : {
+
+    },
     "Scroll down and tap **\"Apps\"**" : {
       "localizations" : {
         "cs" : {
@@ -13121,6 +13174,12 @@
           }
         }
       }
+    },
+    "Search apps" : {
+
+    },
+    "Seasonal" : {
+
     },
     "See more videos" : {
       "localizations" : {
@@ -14520,6 +14579,9 @@
     "Snow™" : {
 
     },
+    "Something spooky for the season" : {
+
+    },
     "Stefan Van Damme channel avatar" : {
       "localizations" : {
         "cs" : {
@@ -14983,6 +15045,7 @@
       }
     },
     "Sunrise" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15292,6 +15355,7 @@
       }
     },
     "The Canada Race" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15601,6 +15665,7 @@
       }
     },
     "Traffic Blinker" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15756,6 +15821,7 @@
       "shouldTranslate" : false
     },
     "Turn Off the Lights for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -15909,6 +15975,9 @@
         }
       },
       "shouldTranslate" : false
+    },
+    "Utilities" : {
+
     },
     "Version" : {
       "localizations" : {
@@ -16993,6 +17062,7 @@
       }
     },
     "Zoom for Safari" : {
+      "extractionState" : "stale",
       "localizations" : {
         "cs" : {
           "stringUnit" : {

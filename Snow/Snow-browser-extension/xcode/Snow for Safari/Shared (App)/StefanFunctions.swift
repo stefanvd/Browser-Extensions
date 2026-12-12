@@ -32,11 +32,14 @@ class StefanFunctions{
     
     func openyoutubevideo(youtubeId: String){
 #if os(iOS) || os(visionOS)
-        if let youtubeURL = URL(string: "youtube://\(youtubeId)"),
-            UIApplication.shared.canOpenURL(youtubeURL) {
-            
+        if let youtubeURL = URL(string: "youtube://\(youtubeId)") {
+
             // redirect to app
-            UIApplication.shared.open(youtubeURL, options: [:], completionHandler: nil)
+            UIApplication.shared.open(youtubeURL, options: [:]) { success in
+                if !success {
+                    self.openURL(URL(string: "https://www.youtube.com/watch?v=\(youtubeId)")!)
+                }
+            }
 
         } else if URL(string: "https://www.youtube.com/watch?v=\(youtubeId)") != nil {
             let thisurlpost = "https://www.youtube.com/watch?v=\(youtubeId)"

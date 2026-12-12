@@ -162,7 +162,7 @@ struct VideosView: View {
         player.actionAtItemEnd = .none
         player.play()
         NotificationCenter.default.addObserver(
-            forName: .AVPlayerItemDidPlayToEndTime,
+            forName: AVPlayerItem.didPlayToEndTimeNotification,
             object: player.currentItem,
             queue: nil
         ) { _ in

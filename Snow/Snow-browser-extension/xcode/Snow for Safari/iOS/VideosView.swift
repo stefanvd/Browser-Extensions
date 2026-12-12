@@ -167,7 +167,7 @@ private struct VideoHeader: View{
                         player.isMuted = true
                         player.actionAtItemEnd = .none
                         NotificationCenter.default.addObserver(
-                            forName: .AVPlayerItemDidPlayToEndTime,
+                            forName: AVPlayerItem.didPlayToEndTimeNotification,
                             object: player.currentItem,
                             queue: nil
                         ) { _ in

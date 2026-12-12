@@ -6,241 +6,142 @@
 //
 
 import SwiftUI
-import SafariServices
-import AppKit
 
-extension String: @retroactive Identifiable {
-    public var id: Self { self }
-}
-
+/// The full "Other Apps" window. The catalog is shelved by
+/// `OtherAppCategory` so the long list reads in sections, a
+/// season-pinned featured card leads it, and `.searchable` collapses
+/// the shelves into one flat results list while the field has text.
+/// A click opens the App Store page in the default browser.
 struct OtherAppsView: View {
+    /// This app's own entry id in index.json, so it never promotes itself.
+    var selfID = "snow"
+
+    @StateObject private var store = OtherAppsStore()
+    @State private var searchText = ""
+
+    /// One non-empty shelf: which category, which apps.
+    private struct Shelf: Identifiable {
+        let category: OtherAppCategory
+        let apps: [OtherApp]
+        var id: OtherAppCategory { category }
+    }
+
+    private var apps: [OtherApp] { store.visibleApps(excluding: selfID) }
+
+    /// Every shelf that has something on it, in `OtherAppCategory`
+    /// declaration order — a catalog with no games simply skips that
+    /// header rather than showing an empty section.
+    private var shelves: [Shelf] {
+        OtherAppCategory.allCases.compactMap { category in
+            let members = apps.filter { $0.appCategory == category }
+            return members.isEmpty ? nil : Shelf(category: category, apps: members)
+        }
+    }
+
+    /// Flat matches while the search field has text — the shelves and
+    /// the featured card step aside so results read as one list.
+    private var searchResults: [OtherApp] {
+        apps.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    }
+
+    /// The season the featured card is dressed for right now.
+    private var season: FeaturedSeason { .current }
+
+    /// The app the top card pushes, pinned to the season — December
+    /// leads with the Christmas tree, October with Halloween, the lunar
+    /// window with Lunar New Year; every other day spotlights Who's at
+    /// the Door?, the newest game in the catalog. The featured app also
+    /// stays in its own shelf, like the App Store front page.
+    private var featuredApp: OtherApp? {
+        let featuredID = switch season {
+        case .christmas:    "my-christmas-tree"
+        case .halloween:    "my-halloween"
+        case .lunarNewYear: "my-lunar-new-year"
+        case .regular:      "whosatthedoor"
+        }
+        return apps.first { $0.id == featuredID }
+    }
+
+    /// The featured card's caption — a season-flavored nudge rather
+    /// than a repeat of the app's name.
+    private var featuredCaption: LocalizedStringKey {
+        switch season {
+        case .christmas:    "Decorate a tree for the holidays"
+        case .halloween:    "Something spooky for the season"
+        case .lunarNewYear: "Celebrate the new year"
+        case .regular:      "A knock-knock reaction game"
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text("Explore")) {
-                    Button {
-                        if let url = URL(string: StefanLinks().webappmychristmastree()) {
-                            StefanLinks().openURL(url)
-                        }
-                    } label: {
-                        HStack(spacing:10) {
-                            
-                            Image(nsImage: NSImage(named: "AppMyChristmasTree")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("My Christmas Tree")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: My Christmas Tree"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappmylunarnewyear()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppMyLunarNewYear")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("My Lunar New Year")
+                if searchText.isEmpty {
+                    if let featured = featuredApp {
+                        Section {
+                            Button {
+                                if let url = featured.storeURL {
+                                    StefanLinks().openURL(url)
+                                }
+                            } label: {
+                                HStack(spacing: 14) {
+                                    OtherAppIcon(url: store.iconURL(for: featured), size: 64, cornerRadius: 14)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(featured.name).font(.headline)
+                                        Text(featuredCaption)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .padding(.vertical, 4)
+                            }
+                            .buttonStyle(.link)
+                            .accessibilityLabel(Text("Open app page: \(featured.name)"))
+                            .accessibilityHint(Text("Opens in your web browser"))
+                        } header: {
+                            Text("Featured")
                         }
                     }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: My Lunar New Year"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webapptrafficblinker()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppTrafficBlinker")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Traffic Blinker")
+                    ForEach(shelves) { shelf in
+                        Section(shelf.category.title) {
+                            ForEach(shelf.apps, content: row)
                         }
                     }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Traffic Blinker"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappsunrise()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppSunrise")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Sunrise")
+                } else {
+                    Section {
+                        ForEach(searchResults, content: row)
+                        if searchResults.isEmpty {
+                            Text("No apps match “\(searchText)”")
+                                .foregroundStyle(.secondary)
                         }
                     }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Sunrise"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappharddisk()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppHardDisk")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Hard Disk")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Hard Disk"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappdatetoday()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppDateToday")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Date Today")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Date Today"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webapphometab()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppHomeTab")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Home Tab for Safari")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Home Tab for Safari"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappturnoffthelights()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppTurnOfftheLights")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Turn Off the Lights for Safari")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Turn Off the Lights for Safari"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                           
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappzoom()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppZoom")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Zoom for Safari")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Zoom for Safari"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappfullscreen()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppFullScreen")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Full Screen for Safari")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Full Screen for Safari"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webappcanadarace()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppTheCanadaRace")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("The Canada Race")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: The Canada Race"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
-                    Button(action: {
-                        if let url = URL(string: StefanLinks().webapphellooffice()) {
-                            StefanLinks().openURL(url)
-                        }
-                    }) {
-                        HStack(spacing:10) {
-                            Image(nsImage: NSImage(named: "AppHelloOffice")!)
-                                .resizable()
-                                .frame(width: 50, height: 50)
-                                .cornerRadius(10)
-                                .accessibilityHidden(true)
-                            Text("Hello Office")
-                        }
-                    }
-                    .buttonStyle(.link)
-                    .accessibilityLabel(Text("Open app page: Hello Office"))
-                    .accessibilityHint(Text("Opens in your web browser"))
-                    
                 }
-                
             }
             .formStyle(.grouped)
             .navigationTitle("Other Apps")
         }
+        .searchable(text: $searchText, prompt: "Search apps")
+        .onAppear { store.load() }
+    }
+
+    /// One shelf row: icon, name, and a button that opens the store
+    /// page — extracted because the shelves and the flat search
+    /// results share it.
+    @ViewBuilder
+    private func row(for app: OtherApp) -> some View {
+        Button {
+            if let url = app.storeURL {
+                StefanLinks().openURL(url)
+            }
+        } label: {
+            HStack(spacing: 10) {
+                OtherAppIcon(url: store.iconURL(for: app))
+                Text(app.name)
+            }
+        }
+        .buttonStyle(.link)
+        .accessibilityLabel(Text("Open app page: \(app.name)"))
+        .accessibilityHint(Text("Opens in your web browser"))
     }
 }
 

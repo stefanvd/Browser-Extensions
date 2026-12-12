@@ -119,26 +119,12 @@ private struct DetailView: View {
 
 private struct ContentPlaceholderView: View {
     var body: some View {
-        if #available(macOS 14.0, *) {
-            ContentUnavailableView(
-                "Select an item",
-                systemImage: "sidebar.left",
-                description: Text("Choose something from the sidebar to get started.")
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            VStack(spacing: 12) {
-                Image(systemName: "sidebar.left")
-                    .font(.system(size: 48))
-                    .foregroundStyle(.secondary)
-                Text("Select an item")
-                    .font(.title2)
-                    .foregroundStyle(.secondary)
-                Text("Choose something from the sidebar to get started.")
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
+        ContentUnavailableView(
+            "Select an item",
+            systemImage: "sidebar.left",
+            description: Text("Choose something from the sidebar to get started.")
+        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

@@ -60,7 +60,7 @@ struct HelpView: View {
                     
                     HStack{
                         Text("Copyright")
-                        Text("© 2025 Stefan vd")
+                        Text("© 2026 Stefan vd")
                     }
                     .accessibilityElement(children: .combine)
                     

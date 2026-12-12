@@ -56,7 +56,7 @@ struct NewsView: View {
                                     
                                     Section {
                                         Button {
-                                            if let url = URL(string: "https://www.turnoffthelights.com/blog/") {
+                                            if let url = URL(string: "https://www.stefanvd.net/blog/") {
                                                 StefanLinks().openURL(url)
                                             }
                                         } label: {
@@ -135,7 +135,7 @@ struct NewsView: View {
                                 
                                 Section {
                                     Button {
-                                        if let url = URL(string: "https://www.turnoffthelights.com/blog/") {
+                                        if let url = URL(string: "https://www.stefanvd.net/blog/") {
                                             StefanLinks().openURL(url)
                                         }
                                     } label: {
