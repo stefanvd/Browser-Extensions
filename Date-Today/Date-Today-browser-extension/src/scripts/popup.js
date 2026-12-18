@@ -28,12 +28,12 @@ To view a copy of this license, visit http://creativecommons.org/licenses/GPL/2.
 
 function $(id){ return document.getElementById(id); }
 
-var color1; var color2; var color3; var color4; var color5; var color6; var color7; var color8;
+var color1; var color2; var color3; var color4; var color5; var color6; var color7; var color8; var color9;
 var twelfh; var begintime; var endtime; var nightmode;
-var color1night; var color2night; var color3night; var color4night; var color5night; var color6night; var color7night; var color8night;
+var color1night; var color2night; var color3night; var color4night; var color5night; var color6night; var color7night; var color8night; var color9night;
 var stamptypeA; var stamptypeB; var stamptypeC; var stamptypeD; var stamptypeE; var stamptypeF;
 var countremember; var optionskipremember;
-var optionpip;
+var optionpip; var optionseconds; var optionnoflash;
 var getfontfamily;
 // Read current value settings
 document.addEventListener("DOMContentLoaded", function(){
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		e.preventDefault();
 	}, false);
 
-	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "begintime", "endtime", "nightmode", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "getfontfamily", "stamptypeE", "optionpip", "stamptypeF"], function(response){
+	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "begintime", "endtime", "nightmode", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "getfontfamily", "stamptypeE", "optionpip", "stamptypeF", "optionseconds", "optionnoflash", "color9", "color9night"], function(response){
 		color1 = response.color1; if(color1 == null)color1 = "Gray";
 		color2 = response.color2; if(color2 == null)color2 = "Black";
 		color3 = response.color3; if(color3 == null)color3 = "Gray";
@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		color6 = response.color6; if(color6 == null)color6 = "Black";
 		color7 = response.color7; if(color7 == null)color7 = "White";
 		color8 = response.color8; if(color8 == null)color8 = "Black";
+		color9 = response.color9; if(color9 == null)color9 = "DarkGray";
 		twelfh = response.twelfh;
 		begintime = response.begintime; if(begintime == null)begintime = "21:00";
 		endtime = response.endtime; if(endtime == null)endtime = "23:45";
@@ -63,6 +64,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		color6night = response.color6night; if(color6night == null)color6night = "#0fff58";
 		color7night = response.color7night; if(color7night == null)color7night = "#000000";
 		color8night = response.color8night; if(color8night == null)color8night = "#0fff58";
+		color9night = response.color9night; if(color9night == null)color9night = "#0fff58";
 		stamptypeA = response.stamptypeA; if(stamptypeA == null)stamptypeA = true;
 		stamptypeB = response.stamptypeB; if(stamptypeB == null)stamptypeB = false;
 		stamptypeC = response.stamptypeC; if(stamptypeC == null)stamptypeC = false;
@@ -73,6 +75,8 @@ document.addEventListener("DOMContentLoaded", function(){
 		countremember = response["countremember"];
 		getfontfamily = response.getfontfamily; if(getfontfamily == null)getfontfamily = "Arial";
 		optionpip = response.optionpip; if(optionpip == null)optionpip = false;
+		optionseconds = response.optionseconds; if(optionseconds == null)optionseconds = false;
+		optionnoflash = response.optionnoflash; if(optionnoflash == null)optionnoflash = false;
 
 		if(optionpip == true){
 			document.getElementById("btnpip").className = "show";
@@ -129,11 +133,27 @@ document.addEventListener("DOMContentLoaded", function(){
 			minutes.style.color = color2;
 		}
 
+		var seconds = $("seconds");
+		if(seconds){
+			seconds.style.position = "absolute";
+			seconds.style.width = "120px";
+			seconds.style.height = "100px";
+			seconds.style.left = "270px";
+			seconds.style.top = "1px";
+			seconds.style.fontSize = "70pt";
+			seconds.style.textAlign = "center";
+			seconds.style.fontFamily = getfontfamily;
+			seconds.style.color = color9;
+		}
+		var dateoffset = 0;
+		if(optionseconds == true){ dateoffset = 160; document.body.style.minWidth = "620px"; document.getElementById("point2").style.display = "block"; }
+		if(optionnoflash == true){ document.getElementById("point").className = ""; document.getElementById("point2").className = ""; }
+
 		var daynumber = $("daynumber");
 		if(daynumber){
 			daynumber.style.width = "60x";
 			daynumber.style.height = "45px";
-			daynumber.style.left = "240px";
+			daynumber.style.left = (240 + dateoffset) + "px";
 			daynumber.style.top = "11px";
 			daynumber.style.width = "55px";
 			daynumber.style.position = "absolute";
@@ -147,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		if(month){
 			month.style.width = "160px";
 			month.style.height = "40px";
-			month.style.left = "300px";
+			month.style.left = (300 + dateoffset) + "px";
 			month.style.top = "14px";
 			month.style.position = "absolute";
 			month.style.fontSize = "23pt";
@@ -160,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		if(day){
 			day.style.width = "205px";
 			day.style.height = "45px";
-			day.style.left = "245px";
+			day.style.left = (245 + dateoffset) + "px";
 			day.style.top = "56px";
 			day.style.position = "absolute";
 			day.style.fontSize = "25pt";
@@ -212,7 +232,7 @@ document.addEventListener("DOMContentLoaded", function(){
 			var time = new Date();
 			var h = time.getHours();
 			var m = time.getMinutes();
-			// var s = time.getSeconds();
+			var s = time.getSeconds();
 
 			$("daynumber").innerText = this_date;
 			$("month").innerText = this_month_name_array[this_month];
@@ -231,16 +251,24 @@ document.addEventListener("DOMContentLoaded", function(){
 			}
 
 			m = checkTime(m); // (check) Add a zero number if below 10
-			// s = checkTime(s); // (check) Add a zero number if below 10
+			s = checkTime(s); // (check) Add a zero number if below 10
+
+			if(optionseconds == true){
+				document.getElementById("seconds").innerText = s;
+			}else{
+				document.getElementById("seconds").innerText = "";
+			}
 
 			// regular colors
 			document.body.style.background = color7;
 			document.getElementById("hours").style.color = color1;
 			document.getElementById("minutes").style.color = color2;
+			document.getElementById("seconds").style.color = color9;
 			document.getElementById("day").style.color = color5;
 			document.getElementById("month").style.color = color4;
 			document.getElementById("daynumber").style.color = color3;
 			document.getElementById("point").style.color = color6;
+			document.getElementById("point2").style.color = color6;
 			document.getElementById("tic").style.color = color8;
 
 			// auto night
@@ -278,10 +306,12 @@ document.addEventListener("DOMContentLoaded", function(){
 				document.body.style.background = color7night;
 				document.getElementById("hours").style.color = color1night;
 				document.getElementById("minutes").style.color = color2night;
+				document.getElementById("seconds").style.color = color9night;
 				document.getElementById("day").style.color = color5night;
 				document.getElementById("month").style.color = color4night;
 				document.getElementById("daynumber").style.color = color3night;
 				document.getElementById("point").style.color = color6night;
+				document.getElementById("point2").style.color = color6night;
 				document.getElementById("tic").style.color = color8night;
 			}
 		}
@@ -306,14 +336,16 @@ document.addEventListener("DOMContentLoaded", function(){
 		if(!countremember){ countremember = 0; }
 		countremember = parseInt(countremember) + 1;
 		if(optionskipremember != true){
-			if(countremember >= 5){ $("remember").style.display = "block"; countremember = 0; }else{ $("remember").style.display = "none"; }
+			if(countremember >= 5){ $("remember").style.display = "flex"; countremember = 0; }else{ $("remember").style.display = "none"; }
 		}else{ $("remember").style.display = "none"; }
 		chrome.storage.sync.set({"countremember": countremember});
 
 		var copydone = chrome.i18n.getMessage("titlecopydone");
 		$("datetoday").addEventListener("click", function(){
 			var copytext = $("copytext");
-			if(stamptypeA == true){ copytext.value = $("daynumber").innerText + " " + $("month").innerText + " " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + document.getElementById("tic").innerText; }else if(stamptypeB == true){ copytext.value = $("day").innerText + " " + $("daynumber").innerText + " " + $("month").innerText + " " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + document.getElementById("tic").innerText; }else if(stamptypeC == true){ copytext.value = $("daynumber").innerText + "/" + parseInt(this_month + 1) + "/" + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + document.getElementById("tic").innerText; }else if(stamptypeD == true){ copytext.value = parseInt(this_month + 1) + "/" + $("daynumber").innerText + "/" + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + document.getElementById("tic").innerText; }else if(stamptypeE == true){ copytext.value = $("day").innerText + ", " + $("month").innerText + " " + $("daynumber").innerText + ", " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + document.getElementById("tic").innerText; }else if(stamptypeF == true){ copytext.value = this_year + "-" + String(parseInt(this_month + 1)).padStart(2, "0") + "-" + String($("daynumber").innerText).padStart(2, "0") + " " + String(document.getElementById("hours").innerText).padStart(2, "0") + String(document.getElementById("minutes").innerText).padStart(2, "0") + document.getElementById("tic").innerText; }
+			var sectext = $("seconds").innerText;
+			var secwithcolon = ""; if(sectext != ""){ secwithcolon = ":" + sectext; }
+			if(stamptypeA == true){ copytext.value = $("daynumber").innerText + " " + $("month").innerText + " " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + secwithcolon + document.getElementById("tic").innerText; }else if(stamptypeB == true){ copytext.value = $("day").innerText + " " + $("daynumber").innerText + " " + $("month").innerText + " " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + secwithcolon + document.getElementById("tic").innerText; }else if(stamptypeC == true){ copytext.value = $("daynumber").innerText + "/" + parseInt(this_month + 1) + "/" + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + secwithcolon + document.getElementById("tic").innerText; }else if(stamptypeD == true){ copytext.value = parseInt(this_month + 1) + "/" + $("daynumber").innerText + "/" + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + secwithcolon + document.getElementById("tic").innerText; }else if(stamptypeE == true){ copytext.value = $("day").innerText + ", " + $("month").innerText + " " + $("daynumber").innerText + ", " + this_year + " " + document.getElementById("hours").innerText + ":" + document.getElementById("minutes").innerText + secwithcolon + document.getElementById("tic").innerText; }else if(stamptypeF == true){ copytext.value = this_year + "-" + String(parseInt(this_month + 1)).padStart(2, "0") + "-" + String($("daynumber").innerText).padStart(2, "0") + " " + String(document.getElementById("hours").innerText).padStart(2, "0") + String(document.getElementById("minutes").innerText).padStart(2, "0") + sectext + document.getElementById("tic").innerText; }
 			copytext.select();
 
 			if($("flasheffect")){

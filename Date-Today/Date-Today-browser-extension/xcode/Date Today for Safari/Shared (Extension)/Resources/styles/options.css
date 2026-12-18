@@ -302,7 +302,11 @@ section>div:only-of-type{-webkit-box-flex:1}
 #hours{width:100px;height:100px;left:6px;top:1px;position:absolute;font-size:70pt;text-align:right}
 #minutes{width:120px;height:100px;left:128px;top:1px;position:absolute;font-size:70pt;text-align:center}
 #tic{font-weight:bold;position:absolute;top:0px;left:2px}
+#seconds{position:absolute;top:1px;left:270px;width:120px;font-size:70pt;text-align:center;font-family:arial}
 #point{height:100px;width:25px;font-size:70pt;position:absolute;top:-4px;left:105px}
+#point2{height:100px;width:25px;font-size:70pt;position:absolute;top:-4px;left:247px;display:none}
+.blinkme{animation:blinker 1s linear infinite}
+@keyframes blinker{50%{opacity:0}}
 /* tablet */
 .introworks{display:inline-block;padding:24px 16px 0px 16px;position:relative;height:145px}
 .introworks .step{height:30px;position:relative}

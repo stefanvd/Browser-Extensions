@@ -37,12 +37,12 @@ function defaultgetsettings(){
 // Option to save current value
 function save_options(){
 	var e = $("getfontfamily");
-	chrome.storage.sync.set({"optionskipremember": $("optionskipremember").checked, "color1night": $("color1night").value, "color2night": $("color2night").value, "color3night": $("color3night").value, "color4night": $("color4night").value, "color5night": $("color5night").value, "color6night": $("color6night").value, "color7night": $("color7night").value, "color8night": $("color8night").value, "twelfh": $("twelfh").checked, "stamp": $("stamp").checked, "color1": $("color1").value, "color2": $("color2").value, "color3": $("color3").value, "color4": $("color4").value, "color5": $("color5").value, "color6": $("color6").value, "color7": $("color7").value, "color8": $("color8").value, "badge": $("badge").checked, "nightmode": $("nightmode").checked, "begintime": $("begintime").value, "endtime": $("endtime").value, "getfontfamily": e.options[e.selectedIndex].value, "lightcolor": $("lightcolor").value, "clockbck": $("clockbck").checked, "colorhours": $("colorhours").value, "colorminutes": $("colorminutes").value, "clockanalog": $("clockanalog").checked, "clocktickpoint": $("clocktickpoint").checked, "colorbackground": $("colorbackground").value, "colordots": $("colordots").value, "badgeclock": $("badgeclock").checked, "badgedate": $("badgedate").checked, "badgeweek": $("badgeweek").checked, "badgedatesystema": $("badgedatesystema").checked, "badgedatesystemb": $("badgedatesystemb").checked, "badgemonth": $("badgemonth").checked, "stamptypeA": $("stamptypeA").checked, "stamptypeB": $("stamptypeB").checked, "stamptypeC": $("stamptypeC").checked, "stamptypeD": $("stamptypeD").checked, "textcanvascolor": $("textcanvascolor").value, "stamptypeE": $("stamptypeE").checked, "optionpip": $("optionpip").checked, "badgetop": $("badgetop").checked, "badgebottom": $("badgebottom").checked, "hidemonth": $("hidemonth").checked, "stamptypeF": $("stamptypeF").checked});
+	chrome.storage.sync.set({"optionskipremember": $("optionskipremember").checked, "color1night": $("color1night").value, "color2night": $("color2night").value, "color3night": $("color3night").value, "color4night": $("color4night").value, "color5night": $("color5night").value, "color6night": $("color6night").value, "color7night": $("color7night").value, "color8night": $("color8night").value, "twelfh": $("twelfh").checked, "stamp": $("stamp").checked, "color1": $("color1").value, "color2": $("color2").value, "color3": $("color3").value, "color4": $("color4").value, "color5": $("color5").value, "color6": $("color6").value, "color7": $("color7").value, "color8": $("color8").value, "badge": $("badge").checked, "nightmode": $("nightmode").checked, "begintime": $("begintime").value, "endtime": $("endtime").value, "getfontfamily": e.options[e.selectedIndex].value, "lightcolor": $("lightcolor").value, "clockbck": $("clockbck").checked, "colorhours": $("colorhours").value, "colorminutes": $("colorminutes").value, "clockanalog": $("clockanalog").checked, "clocktickpoint": $("clocktickpoint").checked, "colorbackground": $("colorbackground").value, "colordots": $("colordots").value, "badgeclock": $("badgeclock").checked, "badgedate": $("badgedate").checked, "badgeweek": $("badgeweek").checked, "badgedatesystema": $("badgedatesystema").checked, "badgedatesystemb": $("badgedatesystemb").checked, "badgemonth": $("badgemonth").checked, "stamptypeA": $("stamptypeA").checked, "stamptypeB": $("stamptypeB").checked, "stamptypeC": $("stamptypeC").checked, "stamptypeD": $("stamptypeD").checked, "textcanvascolor": $("textcanvascolor").value, "stamptypeE": $("stamptypeE").checked, "optionpip": $("optionpip").checked, "badgetop": $("badgetop").checked, "badgebottom": $("badgebottom").checked, "hidemonth": $("hidemonth").checked, "stamptypeF": $("stamptypeF").checked, "optionseconds": $("optionseconds").checked, "optionnoflash": $("optionnoflash").checked, "color9": $("color9").value, "color9night": $("color9night").value});
 }
 
 var firstdefaultvalues = {};
 // Option default value to read if there is no current value from chrome.storage AND init default value
-chrome.storage.sync.get(["color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "clockanalog", "colorbackground", "badgeclock", "badgedatesystema", "stamptypeA", "textcanvascolor", "badgetop", "badgebottom", "hidemonth"], function(items){
+chrome.storage.sync.get(["color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "clockanalog", "colorbackground", "badgeclock", "badgedatesystema", "stamptypeA", "textcanvascolor", "badgetop", "badgebottom", "hidemonth", "color9", "color9night"], function(items){
 	// find no localstore datetodayengine
 	if(items["color1"] == null && items["color2"] == null && items["color3"] == null && items["color4"] == null && items["color5"] == null && items["color6"] == null && items["color7"] == null){ firstdefaultvalues["color1"] = "#808080"; firstdefaultvalues["color2"] = "#000000"; firstdefaultvalues["color3"] = "#808080"; firstdefaultvalues["color4"] = "#000000"; firstdefaultvalues["color5"] = "#000000"; firstdefaultvalues["color6"] = "#808080"; firstdefaultvalues["color7"] = "#ffffff"; firstdefaultvalues["color6"] = "#808080"; }
 	if(items["color1night"] == null && items["color2night"] == null && items["color3night"] == null && items["color4night"] == null && items["color5night"] == null && items["color6night"] == null){ firstdefaultvalues["color1night"] = "#0fff58"; firstdefaultvalues["color2night"] = "#0fff58"; firstdefaultvalues["color3night"] = "#0fff58"; firstdefaultvalues["color4night"] = "#0fff58"; firstdefaultvalues["color5night"] = "#0fff58"; firstdefaultvalues["color6night"] = "#0fff58"; firstdefaultvalues["color7night"] = "#000000"; firstdefaultvalues["color8night"] = "#0fff58"; }// find no localstore lightimage
@@ -54,6 +54,8 @@ chrome.storage.sync.get(["color1", "color2", "color3", "color4", "color5", "colo
 	if(items["textcanvascolor"] == null){ firstdefaultvalues["textcanvascolor"] = "#000000"; }
 	if(items["badgetop"] == null && items["badgebottom"] == null){ firstdefaultvalues["badgetop"] = false; firstdefaultvalues["badgebottom"] = true; }
 	if(items["hidemonth"] == null){ firstdefaultvalues["hidemonth"] = false; }
+	if(items["color9"] == null){ firstdefaultvalues["color9"] = "#a9a9a9"; }
+	if(items["color9night"] == null){ firstdefaultvalues["color9night"] = "#0fff58"; }
 	// Save the init value
 	chrome.storage.sync.set(firstdefaultvalues, function(){
 		// console.log('Settings saved');
@@ -149,7 +151,7 @@ function read_options(){
 	}
 
 
-	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "stamp", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "badge", "nightmode", "begintime", "endtime", "getfontfamily", "lightcolor", "clockbck", "colorhours", "colorminutes", "clockanalog", "clocktickpoint", "colorbackground", "colordots", "badgeclock", "badgedate", "badgeweek", "badgemonth", "badgedatesystema", "badgedatesystemb", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "textcanvascolor", "firstsawrate", "introduce", "stamptypeE", "optionpip", "badgetop", "badgebottom", "hidemonth", "stamptypeF"], function(items){
+	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "stamp", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "badge", "nightmode", "begintime", "endtime", "getfontfamily", "lightcolor", "clockbck", "colorhours", "colorminutes", "clockanalog", "clocktickpoint", "colorbackground", "colordots", "badgeclock", "badgedate", "badgeweek", "badgemonth", "badgedatesystema", "badgedatesystemb", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "textcanvascolor", "firstsawrate", "introduce", "stamptypeE", "optionpip", "badgetop", "badgebottom", "hidemonth", "stamptypeF", "optionseconds", "optionnoflash", "color9", "color9night"], function(items){
 		if(items["color1"]){ $("color1").value = items["color1"]; }else $("color1").value = "#808080";
 		if(items["color2"]){ $("color2").value = items["color2"]; }else $("color2").value = "#000000";
 		if(items["color3"]){ $("color3").value = items["color3"]; }else $("color3").value = "#808080";
@@ -168,6 +170,8 @@ function read_options(){
 		if(items["color6night"]){ $("color6night").value = items["color6night"]; }else $("color6night").value = "#0fff58";
 		if(items["color7night"]){ $("color7night").value = items["color7night"]; }else $("color7night").value = "#000000";
 		if(items["color8night"]){ $("color8night").value = items["color8night"]; }else $("color8night").value = "#0fff58";
+		if(items["color9"]){ $("color9").value = items["color9"]; }else $("color9").value = "#a9a9a9";
+		if(items["color9night"]){ $("color9night").value = items["color9night"]; }else $("color9night").value = "#0fff58";
 		if(items["badge"] == true)$("badge").checked = true;
 		if(items["nightmode"] == true)$("nightmode").checked = true;
 		if(items["begintime"]){ $("begintime").value = items["begintime"]; }else{ $("begintime").value = "21:00"; }
@@ -199,6 +203,8 @@ function read_options(){
 		if(items["badgetop"] == true)$("badgetop").checked = true;
 		if(items["badgebottom"] == true)$("badgebottom").checked = true;
 		if(items["hidemonth"] == true)$("hidemonth").checked = true;
+		if(items["optionseconds"] == true)$("optionseconds").checked = true;
+		if(items["optionnoflash"] == true)$("optionnoflash").checked = true;
 
 		// show remember page
 		var firstmonth = false;
@@ -375,7 +381,7 @@ function startTime(){
 	var time = new Date();
 	var h = time.getHours();
 	var m = time.getMinutes();
-	// var s = time.getSeconds();
+	var s = time.getSeconds();
 
 	if(document.getElementById("twelfh").checked == true){
 		if(h >= 12){ h -= 12; tic = "pm"; }else{ tic = "am"; }
@@ -390,16 +396,24 @@ function startTime(){
 	}
 
 	m = checkTime(m); // (check) Add a zero number if below 10
-	// s = checkTime(s); // (check) Add a zero number if below 10
+	s = checkTime(s); // (check) Add a zero number if below 10
+
+	if(document.getElementById("optionseconds").checked == true){
+		document.getElementById("seconds").innerText = s;
+	}else{
+		document.getElementById("seconds").innerText = "";
+	}
 
 	// regular colors
 	document.getElementById("previewclock").style.background = $("color7").value;
 	document.getElementById("hours").style.color = $("color1").value;
 	document.getElementById("minutes").style.color = $("color2").value;
+	document.getElementById("seconds").style.color = $("color9").value;
 	document.getElementById("day").style.color = $("color5").value;
 	document.getElementById("month").style.color = $("color4").value;
 	document.getElementById("daynumber").style.color = $("color3").value;
 	document.getElementById("point").style.color = $("color6").value;
+	document.getElementById("point2").style.color = $("color6").value;
 	document.getElementById("tic").style.color = $("color8").value;
 
 	// option stamp
@@ -445,10 +459,12 @@ function nightdojob(){
 		document.getElementById("previewclock").style.background = $("color7night").value;
 		document.getElementById("hours").style.color = $("color1night").value;
 		document.getElementById("minutes").style.color = $("color2night").value;
+		document.getElementById("seconds").style.color = $("color9night").value;
 		document.getElementById("day").style.color = $("color5night").value;
 		document.getElementById("month").style.color = $("color4night").value;
 		document.getElementById("daynumber").style.color = $("color3night").value;
 		document.getElementById("point").style.color = $("color6night").value;
+		document.getElementById("point2").style.color = $("color6night").value;
 		document.getElementById("tic").style.color = $("color8night").value;
 	}
 }
@@ -479,9 +495,24 @@ function test(){
 		$("color5night").disabled = true;
 	}
 
+	var secdateoffset = 0;
+	if(document.getElementById("optionseconds").checked == true){ secdateoffset = 160; document.getElementById("point2").style.display = "block"; }else{ document.getElementById("point2").style.display = "none"; }
+
+	if(document.getElementById("optionnoflash").checked == true){
+		document.getElementById("point").className = "";
+		document.getElementById("point2").className = "";
+	}else{
+		document.getElementById("point").className = "blinkme";
+		document.getElementById("point2").className = "blinkme";
+	}
+	document.getElementById("daynumber").style.left = (240 + secdateoffset) + "px";
+	document.getElementById("month").style.left = (300 + secdateoffset) + "px";
+	document.getElementById("day").style.left = (245 + secdateoffset) + "px";
+
 	var e = $("getfontfamily");
 	document.getElementById("hours").style.fontFamily = e.options[e.selectedIndex].value;
 	document.getElementById("minutes").style.fontFamily = e.options[e.selectedIndex].value;
+	document.getElementById("seconds").style.fontFamily = e.options[e.selectedIndex].value;
 	document.getElementById("tic").style.fontFamily = e.options[e.selectedIndex].value;
 	document.getElementById("day").style.fontFamily = e.options[e.selectedIndex].value;
 	document.getElementById("month").style.fontFamily = e.options[e.selectedIndex].value;
