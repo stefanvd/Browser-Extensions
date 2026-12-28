@@ -93,6 +93,7 @@ exports.opera = () => buildExtension("opera");
 exports.edge = () => buildExtension("edge");
 exports.safari = () => buildExtension("safari");
 exports.whale = () => buildExtension("whale");
+exports.yandex = () => buildExtension("yandex");
 
 // Zipping tasks for each browser
 exports["chrome-zip"] = runZipCommand("chrome");

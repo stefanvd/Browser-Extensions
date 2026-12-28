@@ -32,6 +32,21 @@ var selectedsearch, searchgoogle, searchbing, searchduckduckgo, searchbaidu, sea
 var faviconserver = "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=32&url=";
 var emptypage = "about:blank";
 
+var backgroundReady = new Promise((resolve) => {
+	let finished = false;
+	const done = (value) => {
+		if(finished)return;
+		finished = true;
+		resolve(value);
+	};
+	try{
+		chrome.runtime.sendMessage({name: "panelwake"}, (reply) => done(reply === true));
+	}catch(error){
+		done(false);
+	}
+	setTimeout(() => done(false), 1500);
+});
+
 function savepage(){
 	chrome.storage.sync.set({"multivalues": multivalues});
 }
@@ -1130,8 +1145,14 @@ function createiframe(url){
 			iframeId
 		}, "*");
 	};
-	iframe.src = url;
-	iframe.allow = "camera; clipboard-read; clipboard-write; fullscreen; microphone; geolocation";
+	iframe.allow = "camera; clipboard-write; fullscreen; microphone; geolocation; accelerometer; encrypted-media; gyroscope; midi; clipboard-read";
+	if(/^https?:\/\//i.test(url)){
+		backgroundReady.then(() => {
+			iframe.src = url;
+		});
+	}else{
+		iframe.src = url;
+	}
 	iframe.className = "hidden";
 	if(zoomLevel != 100){
 		iframe.style.zoom = parseFloat(zoomLevel / 100);
@@ -1571,7 +1592,41 @@ function handleKeyPress(event){
 	}
 }
 
+chrome.storage.onChanged.addListener((changes, areaName) => {
+	if(areaName == "local" && changes.redirectLoopRecovery && changes.redirectLoopRecovery.newValue){
+		recoverIframeRedirectLoop(changes.redirectLoopRecovery.newValue.url);
+	}
+});
+
+function recoverIframeRedirectLoop(url){
+	if(!url)return;
+	let targetHost = "";
+	try{
+		targetHost = new URL(url).hostname;
+	}catch(error){
+		return;
+	}
+	const iframes = [...document.getElementById("webcontent").getElementsByTagName("iframe")];
+	const matchingIframes = iframes.filter((frame) => {
+		try{
+			return new URL(frame.src).hostname == targetHost;
+		}catch(error){
+			return false;
+		}
+	});
+	const activeMatchingIframes = matchingIframes.filter((frame) => frame.className == "active");
+	const targetIframes = activeMatchingIframes.length > 0 ? activeMatchingIframes : (matchingIframes.length > 0 ? matchingIframes : [iframes.find((frame) => frame.className == "active") || iframes[0]].filter(Boolean));
+	if(targetIframes.length == 0)return;
+	targetIframes.forEach((iframe) => {
+		iframe.src = emptypage;
+		setTimeout(() => {
+			iframe.src = url;
+		}, 100);
+	});
+}
+
 const openweb = async(currenturl) => {
+	if(/^https?:\/\//i.test(currenturl))await backgroundReady;
 	var index = -1;
 	if(multipletabs){
 		// Current active tab
@@ -1598,6 +1653,13 @@ const openweb = async(currenturl) => {
 		// set active panel
 		iframe.className = "active";
 		// open that web page
+		if(/^https?:\/\//i.test(currenturl)){
+			try{
+				chrome.runtime.sendMessage({name: "panelnavigate", value: currenturl});
+			}catch(error){
+				void error;
+			}
+		}
 		iframe.src = currenturl;
 		// Update save tab URL
 		updatesaveurl(currenturl);
@@ -1720,6 +1782,8 @@ chrome.runtime.onMessage.addListener(function(request){
 	}else if(request.msg == "setpage"){
 		// console.log("received = " + request.value);
 		openweb(request.value, true);
+	}else if(request.msg == "redirectlooprecover"){
+		recoverIframeRedirectLoop(request.value);
 	}else if(request.msg == "setsearch"){
 		// console.log("received = " + request.value);
 		chrome.storage.sync.get(["searchgoogle", "searchbing", "searchduckduckgo", "searchbaidu", "searchyandex", "searchyahoo", "search360", "searchsogou", "searchchatgpt", "searchgemini", "searchwikipedia"], function(items){

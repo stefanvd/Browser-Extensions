@@ -30,7 +30,7 @@
   "offline_enabled": true,
   "minimum_chrome_version": "114",
   "host_permissions": ["<all_urls>"],
-  "permissions": ["contextMenus", "storage", "declarativeNetRequestWithHostAccess"],
+  "permissions": ["contextMenus", "storage", "declarativeNetRequestWithHostAccess", "webRequest", "cookies"],
   "optional_permissions": ["bookmarks"],
   "storage": {
     "managed_schema": "schema.json"
