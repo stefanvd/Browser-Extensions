@@ -41,57 +41,60 @@ if(window.top !== window && window.parent === window.top){
 	addEventListener("load", sendNavigateMessage);
 	addEventListener("popstate", sendNavigateMessage);
 	addEventListener("message", (e) => {
-				// console.log("Received message:", e.data.method);
-				if(e.data?.method === "setIframeId"){
-					iframeId = e.data.iframeId;
-					const href = location.href;
-					if(iframeId){
-						top.postMessage({method: "navigate", href, iframeId}, origin);
-					}
-				}else if(e.data?.method === "navigate-verified" && e.data?.extensionID == chrome.runtime.id){
-					// chrome.runtime.id gives the extension ID, but in Firefox it is a random internal ID,
-					// so it will not work for origin comparison in Firefox.
-					// We need to check the origin of the message to verify that it comes from the extension.
+		// Verify message comes from extension origin and parent window
+		if(e.origin !== new URL(origin).origin || e.source !== window.parent)return;
 
-					// support currently only Chromium web browsers
-					if(typeof navigation !== "undefined"){
-						navigation.addEventListener("navigate", (e) => {
-							const href = e.destination.url;
-							if(iframeId){
-								top.postMessage({method: "complete", href, iframeId}, origin);
-							}
-						});
-					}
-					// Trigger the "complete" message on initial load
-					const href = location.href;
+		// console.log("Received message:", e.data.method);
+		if(e.data?.method === "setIframeId"){
+			iframeId = e.data.iframeId;
+			const href = location.href;
+			if(iframeId){
+				top.postMessage({method: "navigate", href, iframeId}, origin);
+			}
+		}else if(e.data?.method === "navigate-verified" && e.data?.extensionID == chrome.runtime.id){
+			// chrome.runtime.id gives the extension ID, but in Firefox it is a random internal ID,
+			// so it will not work for origin comparison in Firefox.
+			// We need to check the origin of the message to verify that it comes from the extension.
+
+			// support currently only Chromium web browsers
+			if(typeof navigation !== "undefined"){
+				navigation.addEventListener("navigate", (e) => {
+					const href = e.destination.url;
 					if(iframeId){
 						top.postMessage({method: "complete", href, iframeId}, origin);
 					}
-				}else if(e.data?.method === "changeZoomScale"){
-					applyPageZoom(e.data.zoom);
-				}else if(e.data?.method === "goBackWebpage"){
-					window.history.back();
-				}else if(e.data?.method === "goNextWebpage"){
-					window.history.forward();
-				}else if(e.data?.method == "goReloadWebpage"){
-					location.reload();
-				}else if(e.data?.method == "goMuteOnWebpage"){
-					toggleMuteOn();
-				}else if(e.data?.method == "goMuteOffWebpage"){
-					toggleMuteOff();
-				}else if(e.data?.method == "goCopyCurrentWebpage"){
-					const href = location.href;
-					top.postMessage({method: "copyCurrentURL", href, iframeId}, origin);
-				}else if(e.data?.method == "goNewTabCurrentWebpage"){
-					const href = location.href;
-					top.postMessage({method: "newtabCurrentURL", href, iframeId}, origin);
-				}else if(e.data?.method == "goHorizDisableWebpage"){
-					disablehorizontalscroll();
-				}else if(e.data?.method == "goOpenAllInNewTab"){
-					openallinnewtab();
-				}else if(e.data?.method == "goOpenAllInCurrentPanel"){
-					openallcurrentpanel();
-				}
+				});
+			}
+			// Trigger the "complete" message on initial load
+			const href = location.href;
+			if(iframeId){
+				top.postMessage({method: "complete", href, iframeId}, origin);
+			}
+		}else if(e.data?.method === "changeZoomScale"){
+			applyPageZoom(e.data.zoom);
+		}else if(e.data?.method === "goBackWebpage"){
+			window.history.back();
+		}else if(e.data?.method === "goNextWebpage"){
+			window.history.forward();
+		}else if(e.data?.method == "goReloadWebpage"){
+			location.reload();
+		}else if(e.data?.method == "goMuteOnWebpage"){
+			toggleMuteOn();
+		}else if(e.data?.method == "goMuteOffWebpage"){
+			toggleMuteOff();
+		}else if(e.data?.method == "goCopyCurrentWebpage"){
+			const href = location.href;
+			top.postMessage({method: "copyCurrentURL", href, iframeId}, origin);
+		}else if(e.data?.method == "goNewTabCurrentWebpage"){
+			const href = location.href;
+			top.postMessage({method: "newtabCurrentURL", href, iframeId}, origin);
+		}else if(e.data?.method == "goHorizDisableWebpage"){
+			disablehorizontalscroll();
+		}else if(e.data?.method == "goOpenAllInNewTab"){
+			openallinnewtab();
+		}else if(e.data?.method == "goOpenAllInCurrentPanel"){
+			openallcurrentpanel();
+		}
 	});
 
 	// Initial send navigate message on script load

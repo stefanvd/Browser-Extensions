@@ -35,7 +35,7 @@ if(typeof importScripts !== "undefined"){
 
 // Function to check if the current browser is Firefox
 function isFirefox(){
-	return typeof browser !== "undefined" && typeof browser.sidebarAction !== "undefined";
+	return navigator.userAgent.includes("Firefox");
 }
 
 // Function to check if the current browser is support chrome.sidePanel
@@ -58,12 +58,6 @@ if(isFirefox()){
 chrome.runtime.onMessage.addListener(function request(request, sender, response){
 	// eye protection & autodim & shortcut
 	switch(request.name){
-	case"panelwake":
-		response(true);
-		break;
-	case"panelnavigate":
-		clearRedirectRecoveryThrottle(request.value);
-		break;
 	case"bckreload":
 		installation();
 		break;
@@ -102,26 +96,38 @@ chrome.runtime.onMessage.addListener(function request(request, sender, response)
 	}
 });
 
-chrome.commands.onCommand.addListener(function(command){
-	if(command == "toggle-feature-openweb"){
-		chrome.tabs.query({
-			active: true,
-			lastFocusedWindow: true
-		}, function(tabs){
-			var tab = tabs[0];
-			if(tab){
-				var currentpage = tab.url;
-				// console.log("currentpage= " + currentpage);
-				chrome.sidePanel.open({windowId: tab.windowId}, function(){
-					// wait when panel is open, then send the message
-					setTimeout(function(){
-						chrome.runtime.sendMessage({msg: "setpage", value: currentpage});
-					}, 500);
-				});
-			}
-		});
-	}
-});
+// Only for Chrome and other Chromium-based browsers (not Opera)
+if(exbrowser != "opera"){
+	chrome.commands.onCommand.addListener(function(command){
+		if(command == "toggle-feature-openweb"){
+			chrome.tabs.query({
+				active: true,
+				lastFocusedWindow: true
+			}, function(tabs){
+				var tab = tabs[0];
+				if(tab){
+					var currentpage = tab.url;
+					// console.log("currentpage= " + currentpage);
+					if(exbrowser == "firefox"){
+						browser.sidebarAction.open();
+						// wait when panel is open, then send the message
+						setTimeout(function(){
+							chrome.runtime.sendMessage({msg: "setpage", value: currentpage});
+						}, 500);
+					}else{
+						// Chromium
+						chrome.sidePanel.open({windowId: tab.windowId}, function(){
+							// wait when panel is open, then send the message
+							setTimeout(function(){
+								chrome.runtime.sendMessage({msg: "setpage", value: currentpage});
+							}, 500);
+						});
+					}
+				}
+			});
+		}
+	});
+}
 
 // contextMenus
 function onClickHandler(info, tab){
@@ -132,7 +138,7 @@ function onClickHandler(info, tab){
 	}else if(info.menuItemId == "totlratemenu"){
 		chrome.tabs.create({url: writereview, active:true});
 	}else if(info.menuItemId == "totlshareemail"){
-		var sturnoffthelightemail = "mailto:your@email.com?subject=" + chrome.i18n.getMessage("sharetexta") + "&body=" + chrome.i18n.getMessage("sharetextb") + " " + linkproduct; chrome.tabs.create({url: sturnoffthelightemail, active:true});
+		var sturnoffthelightemail = "mailto:?subject=" + chrome.i18n.getMessage("sharetexta") + "&body=" + chrome.i18n.getMessage("sharetextb") + " " + linkproduct; chrome.tabs.create({url: sturnoffthelightemail, active:true});
 	}else if(info.menuItemId == "totlsharex"){
 		var slinkproductcodeurl = encodeURIComponent(chrome.i18n.getMessage("sharetextd") + " " + linkproduct); chrome.tabs.create({url: "https://x.com/intent/tweet?text=" + slinkproductcodeurl, active:true});
 	}else if(info.menuItemId == "totlsharefacebook"){
@@ -182,7 +188,7 @@ function onClickHandler(info, tab){
 		});
 	}else if(info.menuItemId == "snpage"){
 		var selectedlink = info.linkUrl;
-		console.log("selectedlink= " + selectedlink);
+		// console.log("selectedlink= " + selectedlink);
 		if(exbrowser == "opera"){
 			// wait when panel is open, then send the message
 			setTimeout(function(){
@@ -624,7 +630,7 @@ chrome.storage.onChanged.addListener(function(changes){
 		chrome.runtime.sendMessage({msg: "setshowrefreshpanel", value: changes["showrefreshpanel"].newValue});
 	}
 	if(changes["csp"] || changes["useragent"] || changes["useragentstring"]){
-		updateRulesFromStorage(true);
+		updateRulesFromStorage();
 	}
 });
 
@@ -747,16 +753,14 @@ function installation(){
 	}
 }
 
-const runtimeApi = isFirefox() ? browser : chrome;
-const extensionInitiatorDomain = new URL(runtimeApi.runtime.getURL("")).hostname;
+const extensionInitiatorDomain = exbrowser === "firefox"
+	? new URL(chrome.runtime.getURL("")).hostname
+	: chrome.runtime.id;
 
 function createCspRule(removeCSP){
 	const responseHeaders = [
 		{header: "frame-options", operation: "remove"},
-		{header: "x-frame-options", operation: "remove"},
-		{header: "content-security-policy-report-only", operation: "remove"},
-		{header: "cross-origin-embedder-policy", operation: "remove"},
-		{header: "cross-origin-opener-policy", operation: "remove"}
+		{header: "x-frame-options", operation: "remove"}
 	];
 	if(removeCSP){
 		responseHeaders.push({header: "content-security-policy", operation: "remove"});
@@ -769,7 +773,8 @@ function createCspRule(removeCSP){
 			responseHeaders
 		},
 		condition: {
-			urlFilter: "|http",
+			urlFilter: "|*://*/*",
+			initiatorDomains: [extensionInitiatorDomain],
 			resourceTypes: ["sub_frame"]
 		}
 	};
@@ -797,174 +802,7 @@ function createUserAgentRule(userAgentString){
 	};
 }
 
-function urlOrigin(url){
-	const parsedUrl = new URL(url);
-	return parsedUrl.origin == "null" ? parsedUrl.protocol + "//" + parsedUrl.host : parsedUrl.origin;
-}
-
-const extensionOrigin = urlOrigin(runtimeApi.runtime.getURL(""));
-const ownedFrames = new Set();
-const requestChains = new Map();
-const redirectRecoveryAttempts = new Map();
-
-function navigationKey(details){
-	return details.tabId + ":" + details.frameId;
-}
-
-function isHttpUrl(url){
-	return/^https?:\/\//i.test(url || "");
-}
-
-function isExtensionInitiator(details){
-	const initiator = details.initiator || details.originUrl || details.documentUrl;
-	if(!initiator)return false;
-	try{
-		return urlOrigin(initiator) === extensionOrigin;
-	}catch(error){
-		return false;
-	}
-}
-
-function cookieUrl(cookie){
-	const domain = (cookie.domain || "").replace(/^\./, "");
-	return(cookie.secure ? "https://" : "http://") + domain + (cookie.path || "/");
-}
-
-function cookieMatchesHostname(cookie, hostname){
-	const domain = (cookie.domain || "").replace(/^\./, "").toLowerCase();
-	return domain == hostname || hostname.endsWith("." + domain);
-}
-
-async function clearRedirectLoopCookies(urls){
-	if(!runtimeApi.cookies || typeof runtimeApi.cookies.getAll !== "function")return 0;
-	let removed = 0;
-	const seen = new Set();
-	for(const pageUrl of urls){
-		if(!isHttpUrl(pageUrl))continue;
-		let origin;
-		let hostname;
-		try{
-			const parsedUrl = new URL(pageUrl);
-			origin = parsedUrl.origin;
-			hostname = parsedUrl.hostname.toLowerCase();
-		}catch(error){
-			continue;
-		}
-		if(seen.has(origin))continue;
-		seen.add(origin);
-		let cookies = [];
-		try{
-			cookies = await runtimeApi.cookies.getAll({partitionKey: {}});
-		}catch(error){
-			continue;
-		}
-		for(const cookie of cookies){
-			if(!cookieMatchesHostname(cookie, hostname))continue;
-			try{
-				const removal = {
-					url: cookieUrl(cookie),
-					name: cookie.name,
-					storeId: cookie.storeId
-				};
-				if(cookie.partitionKey){
-					removal.partitionKey = isFirefox()
-						? {topLevelSite: cookie.partitionKey.topLevelSite}
-						: cookie.partitionKey;
-				}
-				const result = await runtimeApi.cookies.remove(removal);
-				if(result) removed++;
-			}catch(error){
-				void error;
-			}
-		}
-	}
-	return removed;
-}
-
-function redirectRecoveryKey(details, host){
-	return navigationKey(details) + "|" + host;
-}
-
-function clearRedirectRecoveryThrottle(url){
-	let host = "";
-	try{
-		host = new URL(url).hostname;
-	}catch(error){
-		return;
-	}
-	const keySuffix = "|" + host;
-	[...redirectRecoveryAttempts.keys()].forEach((key) => {
-		if(key.endsWith(keySuffix)) redirectRecoveryAttempts.delete(key);
-	});
-}
-
-async function recoverRedirectLoop(details, urls){
-	const firstUrl = urls.find(isHttpUrl) || details.url;
-	let host = "";
-	try{
-		host = new URL(firstUrl).hostname;
-	}catch(error){
-		return;
-	}
-	const now = Date.now();
-	const attemptKey = redirectRecoveryKey(details, host);
-	const lastAttempt = redirectRecoveryAttempts.get(attemptKey) || 0;
-	if(now - lastAttempt < 60 * 60 * 1000)return;
-	redirectRecoveryAttempts.set(attemptKey, now);
-	const removedCookies = await clearRedirectLoopCookies(urls);
-	console.info("Page Sidebar: recovering an iframe redirect loop", {host, removedCookies});
-	try{
-		await runtimeApi.storage.local.set({redirectLoopRecovery: {url: firstUrl, at: now}});
-	}catch(error){
-		void error;
-	}
-}
-
-
-if(runtimeApi.webRequest){
-	const trackSubframeRequest = (details) => {
-		if(details.type != "sub_frame" || details.frameId === 0 || !isHttpUrl(details.url))return false;
-		const key = navigationKey(details);
-		if(isExtensionInitiator(details)) ownedFrames.add(key);
-		return ownedFrames.has(key);
-	};
-
-	const addRequestUrl = (details, url) => {
-		if(!isHttpUrl(url))return requestChains.get(details.requestId) || [];
-		const chain = requestChains.get(details.requestId) || [];
-		if(chain[chain.length - 1] != url) chain.push(url);
-		requestChains.set(details.requestId, chain);
-		return chain;
-	};
-
-	runtimeApi.webRequest.onBeforeRequest.addListener((details) => {
-		if(!trackSubframeRequest(details))return;
-		addRequestUrl(details, details.url);
-	}, {urls: ["http://*/*", "https://*/*"]});
-
-	runtimeApi.webRequest.onBeforeRedirect.addListener((details) => {
-		if(!trackSubframeRequest(details))return;
-		addRequestUrl(details, details.redirectUrl || details.url);
-	}, {urls: ["http://*/*", "https://*/*"]});
-
-	runtimeApi.webRequest.onCompleted.addListener((details) => {
-		if(details.type == "sub_frame") requestChains.delete(details.requestId);
-	}, {urls: ["http://*/*", "https://*/*"]});
-
-	runtimeApi.webRequest.onErrorOccurred.addListener((details) => {
-		if(details.type != "sub_frame" || details.frameId === 0)return;
-		const key = navigationKey(details);
-		const chain = requestChains.get(details.requestId) || [];
-		requestChains.delete(details.requestId);
-		if(!ownedFrames.has(key))return;
-		const errorText = details.error || "";
-		const isRedirectLoop = /too_many_redirects|redirect_loop/i.test(errorText) || (/aborted/i.test(errorText) && chain.length >= 8);
-		if(!isRedirectLoop)return;
-		recoverRedirectLoop(details, chain.concat(details.url));
-	}, {urls: ["http://*/*", "https://*/*"]});
-}
-
-async function updateRulesFromStorage(refreshPanel = false){
+async function updateRulesFromStorage(){
 	chrome.storage.sync.get(["csp", "useragent", "useragentstring"], async(data) => {
 
 		// Always validate the UA string
@@ -974,17 +812,12 @@ async function updateRulesFromStorage(refreshPanel = false){
 
 		const uaRules = data.useragent && uaString.length > 0 ? [createUserAgentRule(uaString)] : [];
 
-		try{
-			await chrome.declarativeNetRequest.updateDynamicRules({
-				removeRuleIds: [1, 2],
-				addRules: [cspRule, ...uaRules]
-			});
-		}catch(error){
-			console.error("Failed to update sidebar DNR rules", error);
-			return;
-		}
+		await chrome.declarativeNetRequest.updateDynamicRules({
+			removeRuleIds: [1, 2],
+			addRules: [cspRule, ...uaRules]
+		});
 
-		if(refreshPanel && isChromePanel()){
+		if(isChromePanel()){
 			chrome.runtime.getContexts({contextTypes: ["SIDE_PANEL"]}, (contexts) => {
 				if(contexts && contexts.length > 0){
 					// Sidepanel is currently open → refresh it
@@ -1008,5 +841,3 @@ chrome.runtime.onInstalled.addListener(async() => {
 chrome.runtime.onStartup.addListener(() => {
 	updateRulesFromStorage();
 });
-
-updateRulesFromStorage();

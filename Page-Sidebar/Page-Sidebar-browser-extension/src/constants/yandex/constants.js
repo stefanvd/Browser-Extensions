@@ -16,5 +16,4 @@ const linkproductdescription = "https://stefanvd.net/project/rotate-that-video-p
 const browsernewtab = "chrome://newtab/";
 const browserstore = "https://chrome.google.com";
 const linkyoutube = "https://www.youtube.com/@stefanvandamme?sub_confirmation=1";
-const devmode = true;
 const devdonate = false;

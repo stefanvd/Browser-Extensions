@@ -35,7 +35,7 @@
     }
   },
   "host_permissions": ["*://*/*"],
-  "permissions": ["contextMenus", "storage", "declarativeNetRequestWithHostAccess", "webRequest", "cookies"],
+  "permissions": ["contextMenus", "storage", "declarativeNetRequestWithHostAccess"],
   "optional_permissions": ["bookmarks"],
   "browser_specific_settings": {
     "gecko": {

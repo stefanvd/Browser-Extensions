@@ -32,21 +32,6 @@ var selectedsearch, searchgoogle, searchbing, searchduckduckgo, searchbaidu, sea
 var faviconserver = "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=32&url=";
 var emptypage = "about:blank";
 
-var backgroundReady = new Promise((resolve) => {
-	let finished = false;
-	const done = (value) => {
-		if(finished)return;
-		finished = true;
-		resolve(value);
-	};
-	try{
-		chrome.runtime.sendMessage({name: "panelwake"}, (reply) => done(reply === true));
-	}catch(error){
-		done(false);
-	}
-	setTimeout(() => done(false), 1500);
-});
-
 function savepage(){
 	chrome.storage.sync.set({"multivalues": multivalues});
 }
@@ -61,52 +46,81 @@ var i18nrefreshing = chrome.i18n.getMessage("mesrefreshing");
 var i18nbtnon = chrome.i18n.getMessage("btnon");
 var i18nbtnoff = chrome.i18n.getMessage("btnoff");
 
+// Security validation functions
+function isValidMessageSource(e, iframeId){
+	// Check if source is one of our iframes and iframeId matches
+	const iframes = document.getElementById("webcontent").getElementsByTagName("iframe");
+	for(var i = 0; i < iframes.length; i++){
+		if(iframes[i].contentWindow === e.source && iframes[i].id === iframeId){
+			return true;
+		}
+	}
+	return false;
+}
+
+function isValidHttpUrl(url){
+	// Ensure URL is http or https only (no javascript:, data:, file:, etc.)
+	return url && (url.startsWith("http://") || url.startsWith("https://"));
+}
+
 window.addEventListener("message", (e) => {
 	// console.log("FIRST WEBSITE URL=", e.data.href, "data", e.data?.method);
 	if(e.data?.method === "navigate"){
-		// console.log("NAVIGATE URL=", e.data.href);
-		if(e.source){
-			e.source.postMessage({
-				method: "navigate-verified",
-				extensionID: chrome.runtime.id
-			}, "*");
+		// Validate source and iframeId
+		if(e.data.iframeId && isValidMessageSource(e, e.data.iframeId) && isValidHttpUrl(e.data.href)){
+			// console.log("NAVIGATE URL=", e.data.href);
+			if(e.source){
+				e.source.postMessage({
+					method: "navigate-verified",
+					extensionID: chrome.runtime.id
+				}, "*");
+			}
 		}
 	}else if(e.data?.method === "complete"){
-		// console.log("VISITED WEBSITE URL=", e.data.href, e.data.iframeId);
-		// save the URL for close the panel
-		if(typepanellasttime == true){
-			chrome.storage.sync.set({"websitelasttime": e.data.href});
-		}
-		// set zoom level
-		if(zoom == true && zoomLevel != 100){
-			updateZoomLevel();
-		}
+		// Validate source, iframeId, and URL before processing
+		if(e.data.iframeId && isValidMessageSource(e, e.data.iframeId) && isValidHttpUrl(e.data.href)){
+			// console.log("VISITED WEBSITE URL=", e.data.href, e.data.iframeId);
+			// save the URL for close the panel
+			if(typepanellasttime == true){
+				chrome.storage.sync.set({"websitelasttime": e.data.href});
+			}
+			// set zoom level
+			if(zoom == true && zoomLevel != 100){
+				updateZoomLevel();
+			}
 
-		// set mute
-		if(mutetab == true){
-			e.source.postMessage({method: "goMuteOnWebpage"}, "*");
-		}
+			// set mute
+			if(mutetab == true){
+				e.source.postMessage({method: "goMuteOnWebpage"}, "*");
+			}
 
-		// set to disable horizontal scroll
-		if(disablehorizontalscroll == true){
-			e.source.postMessage({method: "goHorizDisableWebpage"}, "*");
-		}
+			// set to disable horizontal scroll
+			if(disablehorizontalscroll == true){
+				e.source.postMessage({method: "goHorizDisableWebpage"}, "*");
+			}
 
-		// set to open all links in new web browser tab
-		if(openallnewtab == true){
-			e.source.postMessage({method: "goOpenAllInNewTab"}, "*");
-		}else{
-			e.source.postMessage({method: "goOpenAllInCurrentPanel"}, "*");
-		}
+			// set to open all links in new web browser tab
+			if(openallnewtab == true){
+				e.source.postMessage({method: "goOpenAllInNewTab"}, "*");
+			}else{
+				e.source.postMessage({method: "goOpenAllInCurrentPanel"}, "*");
+			}
 
-		// Save website favicon image for current active tab
-		frameupdatetabicon(e.data.href, e.data.iframeId);
-		// Save website URL in tab
-		frameupdatesaveurl(e.data.href, e.data.iframeId);
+			// Save website favicon image for current active tab
+			frameupdatetabicon(e.data.href, e.data.iframeId);
+			// Save website URL in tab
+			frameupdatesaveurl(e.data.href, e.data.iframeId);
+		}
 	}else if(e.data?.method === "copyCurrentURL"){
-		createcopymessage(e.data.href);
+		// Validate source, iframeId, and URL before processing
+		if(e.data.iframeId && isValidMessageSource(e, e.data.iframeId) && isValidHttpUrl(e.data.href)){
+			createcopymessage(e.data.href);
+		}
 	}else if(e.data?.method === "newtabCurrentURL"){
-		createnewtabmessage(e.data.href);
+		// Validate source, iframeId, and URL before processing
+		if(e.data.iframeId && isValidMessageSource(e, e.data.iframeId) && isValidHttpUrl(e.data.href)){
+			createnewtabmessage(e.data.href);
+		}
 	}
 });
 
@@ -651,19 +665,6 @@ function init(){
 			// do nothing
 		}
 
-		// show remember page
-		var firstmonth = false;
-		var currentDate = new Date().getTime();
-		if(items["firstDate"]){
-			var datestart = items["firstDate"];
-			var dateend = datestart + (30 * 24 * 60 * 60 * 1000);
-			if(currentDate >= dateend){ firstmonth = false; }else{ firstmonth = true; }
-		}else{
-			chrome.storage.sync.set({"firstDate": currentDate});
-			firstmonth = true;
-		}
-
-
 		if(multipletabs != true){
 			// only for single tab
 			if(typepanelcustom == true){
@@ -1145,14 +1146,8 @@ function createiframe(url){
 			iframeId
 		}, "*");
 	};
-	iframe.allow = "camera; clipboard-write; fullscreen; microphone; geolocation; accelerometer; encrypted-media; gyroscope; midi; clipboard-read";
-	if(/^https?:\/\//i.test(url)){
-		backgroundReady.then(() => {
-			iframe.src = url;
-		});
-	}else{
-		iframe.src = url;
-	}
+	iframe.src = url;
+	iframe.allow = "camera; clipboard-read; clipboard-write; fullscreen; microphone; geolocation";
 	iframe.className = "hidden";
 	if(zoomLevel != 100){
 		iframe.style.zoom = parseFloat(zoomLevel / 100);
@@ -1592,41 +1587,7 @@ function handleKeyPress(event){
 	}
 }
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-	if(areaName == "local" && changes.redirectLoopRecovery && changes.redirectLoopRecovery.newValue){
-		recoverIframeRedirectLoop(changes.redirectLoopRecovery.newValue.url);
-	}
-});
-
-function recoverIframeRedirectLoop(url){
-	if(!url)return;
-	let targetHost = "";
-	try{
-		targetHost = new URL(url).hostname;
-	}catch(error){
-		return;
-	}
-	const iframes = [...document.getElementById("webcontent").getElementsByTagName("iframe")];
-	const matchingIframes = iframes.filter((frame) => {
-		try{
-			return new URL(frame.src).hostname == targetHost;
-		}catch(error){
-			return false;
-		}
-	});
-	const activeMatchingIframes = matchingIframes.filter((frame) => frame.className == "active");
-	const targetIframes = activeMatchingIframes.length > 0 ? activeMatchingIframes : (matchingIframes.length > 0 ? matchingIframes : [iframes.find((frame) => frame.className == "active") || iframes[0]].filter(Boolean));
-	if(targetIframes.length == 0)return;
-	targetIframes.forEach((iframe) => {
-		iframe.src = emptypage;
-		setTimeout(() => {
-			iframe.src = url;
-		}, 100);
-	});
-}
-
 const openweb = async(currenturl) => {
-	if(/^https?:\/\//i.test(currenturl))await backgroundReady;
 	var index = -1;
 	if(multipletabs){
 		// Current active tab
@@ -1653,13 +1614,6 @@ const openweb = async(currenturl) => {
 		// set active panel
 		iframe.className = "active";
 		// open that web page
-		if(/^https?:\/\//i.test(currenturl)){
-			try{
-				chrome.runtime.sendMessage({name: "panelnavigate", value: currenturl});
-			}catch(error){
-				void error;
-			}
-		}
 		iframe.src = currenturl;
 		// Update save tab URL
 		updatesaveurl(currenturl);
@@ -1782,8 +1736,6 @@ chrome.runtime.onMessage.addListener(function(request){
 	}else if(request.msg == "setpage"){
 		// console.log("received = " + request.value);
 		openweb(request.value, true);
-	}else if(request.msg == "redirectlooprecover"){
-		recoverIframeRedirectLoop(request.value);
 	}else if(request.msg == "setsearch"){
 		// console.log("received = " + request.value);
 		chrome.storage.sync.get(["searchgoogle", "searchbing", "searchduckduckgo", "searchbaidu", "searchyandex", "searchyahoo", "search360", "searchsogou", "searchchatgpt", "searchgemini", "searchwikipedia"], function(items){
