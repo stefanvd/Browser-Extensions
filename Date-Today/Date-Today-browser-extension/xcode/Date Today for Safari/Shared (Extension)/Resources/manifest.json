@@ -19,9 +19,8 @@
 	"content_scripts": [
 		{
 			"matches": [
-				"*://*/*"
+				"https://www.stefanvd.net/*"
 			],
-			"all_frames": true,
 			"js": [
 				"scripts/constants.js",
 				"scripts/content.js"
@@ -58,6 +57,7 @@
 	"minimum_chrome_version": "114",
 	"permissions": [
 		"activeTab",
+		"scripting",
 		"contextMenus",
 		"storage",
 		"alarms"

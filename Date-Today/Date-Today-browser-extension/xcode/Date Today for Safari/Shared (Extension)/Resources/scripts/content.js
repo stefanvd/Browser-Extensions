@@ -29,7 +29,7 @@ To view a copy of this license, visit http://creativecommons.org/licenses/GPL/2.
 function $(id){ return document.getElementById(id); }
 
 // Install on www.stefanvd.net
-if(window.location.href.match(/^http(s)?:\/\/(www\.)?stefanvd.net/i)){
+if(new URL(window.location.href).hostname.toLowerCase() === "www.stefanvd.net"){
 	if($("date-today-" + exbrowser + "-install-button")){
 		$("date-today-" + exbrowser + "-install-button").style.display = "none";
 		$("date-today-" + exbrowser + "-thanks-button").style.display = "block";
@@ -46,18 +46,3 @@ if(redirectionHosts.includes(window.location.href)){
 		$("disallowpermission").className = "hidden";
 	}
 }
-
-var clickedElement = null;
-// Listen for messages
-chrome.runtime.onMessage.addListener(function(msg){
-	// If the received message has the expected format...
-	if(msg.text === "getpaste"){
-		// Call the specified callback, passing
-		// the web-page's DOM content as argument
-		clickedElement.value += msg.topaste;
-	}
-});
-
-window.addEventListener("contextmenu", function(event){
-	clickedElement = event.target;
-}, false);

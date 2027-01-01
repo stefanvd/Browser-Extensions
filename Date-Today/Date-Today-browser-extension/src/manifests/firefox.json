@@ -28,7 +28,7 @@
       }
     }
   },
-  "permissions": [ "activeTab", "contextMenus", "storage", "alarms" ],
+  "permissions": [ "activeTab", "scripting", "contextMenus", "storage", "alarms" ],
   "browser_specific_settings": {
     "gecko": {
         "id": "datetoday@stefanvd.net",

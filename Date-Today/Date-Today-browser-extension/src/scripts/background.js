@@ -284,9 +284,26 @@ function init(){
 function onClickHandler(info){
 	if(info.menuItemId == contextMenuIds.stamp){
 		chrome.tabs.query({active: true, currentWindow: true}, function(tabs){
-			for(var i = 0; i < tabs.length; i++){
-				chrome.tabs.sendMessage(tabs[i].id, {text: "getpaste", "topaste": pastetext});
-			}
+			if(!tabs.length){ return; }
+			chrome.scripting.executeScript({
+				target: {tabId: tabs[0].id},
+				func: function(timestamp){
+					var target = document.activeElement;
+					if(!target){ return; }
+					if(typeof target.value === "string"){
+						var start = target.selectionStart;
+						var end = target.selectionEnd;
+						if(typeof start === "number" && typeof end === "number"){
+							target.setRangeText(timestamp, start, end, "end");
+						}else{
+							target.value += timestamp;
+						}
+					}else if(target.isContentEditable){
+						document.execCommand("insertText", false, timestamp);
+					}
+				},
+				args: [pastetext]
+			});
 		}
 		);
 	}else if(info.menuItemId == "totlguideemenu"){

@@ -21,7 +21,7 @@
   },
   "offline_enabled": true,
   "minimum_chrome_version": "114",
-  "permissions": [ "activeTab", "contextMenus", "storage", "alarms" ],
+  "permissions": [ "activeTab", "scripting", "contextMenus", "storage", "alarms" ],
   "browser_specific_settings": {
     "safari": {
       "strict_min_version": "15.4"
