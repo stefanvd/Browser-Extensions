@@ -44,5 +44,7 @@
 "basicsettings":{"message":"基础知识"},
 "titlestamp":{"message":"邮票"},
 "desstamp":{"message":"显示右击菜单，以邮票的当前时间和日期。"},
-"dtstamp":{"message":"今天日期戳"}
+"dtstamp":{"message":"今天日期戳"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

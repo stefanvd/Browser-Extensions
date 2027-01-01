@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Alapjai"},
 "titlestamp":{"message":"Pecsét"},
 "desstamp":{"message":"A jobb kettyenés étlap, annak érdekében, hogy az idő és a nap megjelenítése."},
-"dtstamp":{"message":"Ma időbélyege"}
+"dtstamp":{"message":"Ma időbélyege"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

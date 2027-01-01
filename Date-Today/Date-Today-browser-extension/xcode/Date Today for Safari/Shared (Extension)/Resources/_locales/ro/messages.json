@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Elemente de bază"},
 "titlestamp":{"message":"Timbru"},
 "desstamp":{"message":"Arată Click dreapta pe meniu pentru ora curentă şi zi de timbru."},
-"dtstamp":{"message":"Ștampila de astăzi data","description":"Date today stamp"}
+"dtstamp":{"message":"Ștampila de astăzi data","description":"Date today stamp"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

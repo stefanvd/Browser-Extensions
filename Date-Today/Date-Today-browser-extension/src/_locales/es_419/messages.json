@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Conceptos básicos"},
 "titlestamp":{"message":"Estampado"},
 "desstamp":{"message":"Mostrar el menú del botón derecho para acabar con la hora y día."},
-"dtstamp":{"message":"Estampado de la fecha de hoy"}
+"dtstamp":{"message":"Estampado de la fecha de hoy"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

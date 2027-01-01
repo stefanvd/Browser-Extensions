@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Noções básicas"},
 "titlestamp":{"message":"Carimbo"},
 "desstamp":{"message":"Mostrar o menu do botão direito para carimbar o tempo atual e dia."},
-"dtstamp":{"message":"Marcação de data e hoje"}
+"dtstamp":{"message":"Marcação de data e hoje"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

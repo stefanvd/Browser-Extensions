@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Основы"},
 "titlestamp":{"message":"Марка"},
 "desstamp":{"message":"Показать меню правой кнопкой мыши для искоренения в текущее время и день."},
-"dtstamp":{"message":"Сегодня даты"}
+"dtstamp":{"message":"Сегодня даты"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

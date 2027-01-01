@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Basis"},
 "titlestamp":{"message":"Stempel"},
 "desstamp":{"message":"Zeigen sie die Rechtsklick-Menü zu stampfen die aktuelle Zeit und Tag."},
-"dtstamp":{"message":"Datum Heute Stempel"}
+"dtstamp":{"message":"Datum Heute Stempel"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

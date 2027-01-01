@@ -1,4 +1,4 @@
-/*
+﻿/*
 //================================================
 
 Date Today
@@ -295,10 +295,11 @@ section>div:only-of-type{-webkit-box-flex:1}
 .supporttitle{padding:0px 16px 16px 16px;font-size:13px;display:inline-block}
 .endttitle{padding:0px 16px 24px 16px;font-size:13px}
 /* Date Today */
-#datetoday{position:relative;padding:5px;height:95px}
+#datetoday{position:relative;padding:5px;height:120px}
 #daynumber{height:45px;left:240px;top:11px;width:55px;position:absolute;font-size:32pt;text-align:center}
 #month{width:160px;height:40px;left:300px;top:14px;position:absolute;font-size:23pt}
 #day{width:205px;height:45px;left:245px;top:56px;position:absolute;font-size:25pt}
+#year{display:none;left:245px;top:96px;width:120px;position:absolute;font-size:18pt}
 #hours{width:100px;height:100px;left:6px;top:1px;position:absolute;font-size:70pt;text-align:right}
 #minutes{width:120px;height:100px;left:128px;top:1px;position:absolute;font-size:70pt;text-align:center}
 #tic{font-weight:bold;position:absolute;top:0px;left:2px}

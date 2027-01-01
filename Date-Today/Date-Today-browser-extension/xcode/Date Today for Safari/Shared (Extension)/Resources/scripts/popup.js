@@ -33,7 +33,8 @@ var twelfh; var begintime; var endtime; var nightmode;
 var color1night; var color2night; var color3night; var color4night; var color5night; var color6night; var color7night; var color8night; var color9night;
 var stamptypeA; var stamptypeB; var stamptypeC; var stamptypeD; var stamptypeE; var stamptypeF;
 var countremember; var optionskipremember;
-var optionpip; var optionseconds; var optionnoflash;
+var optionpip; var optionseconds; var optionnoflash; var showyear;
+var coloryear;
 var getfontfamily;
 // Read current value settings
 document.addEventListener("DOMContentLoaded", function(){
@@ -42,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function(){
 		e.preventDefault();
 	}, false);
 
-	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "begintime", "endtime", "nightmode", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "getfontfamily", "stamptypeE", "optionpip", "stamptypeF", "optionseconds", "optionnoflash", "color9", "color9night"], function(response){
+	chrome.storage.sync.get(["firstDate", "optionskipremember", "countremember", "color1", "color2", "color3", "color4", "color5", "color6", "color7", "color8", "twelfh", "begintime", "endtime", "nightmode", "color1night", "color2night", "color3night", "color4night", "color5night", "color6night", "color7night", "color8night", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "getfontfamily", "stamptypeE", "optionpip", "stamptypeF", "optionseconds", "optionnoflash", "color9", "color9night", "showyear", "coloryear"], function(response){
 		color1 = response.color1; if(color1 == null)color1 = "Gray";
 		color2 = response.color2; if(color2 == null)color2 = "Black";
 		color3 = response.color3; if(color3 == null)color3 = "Gray";
@@ -77,6 +78,8 @@ document.addEventListener("DOMContentLoaded", function(){
 		optionpip = response.optionpip; if(optionpip == null)optionpip = false;
 		optionseconds = response.optionseconds; if(optionseconds == null)optionseconds = false;
 		optionnoflash = response.optionnoflash; if(optionnoflash == null)optionnoflash = false;
+		showyear = response.showyear; if(showyear == null)showyear = false;
+		coloryear = response.coloryear; if(coloryear == null)coloryear = "#000000";
 
 		if(optionpip == true){
 			document.getElementById("btnpip").className = "show";
@@ -188,6 +191,14 @@ document.addEventListener("DOMContentLoaded", function(){
 			day.style.fontFamily = getfontfamily;
 			day.style.color = color5;
 		}
+		if(showyear){
+			$("year").style.display = "block";
+			$("year").style.left = (245 + dateoffset) + "px";
+			$("year").style.fontFamily = getfontfamily;
+			$("year").style.color = coloryear;
+			$("year").innerText = new Date().getFullYear();
+			document.body.style.minHeight = "130px";
+		}
 
 		// Date now
 		var jan = chrome.i18n.getMessage("jan");
@@ -237,6 +248,7 @@ document.addEventListener("DOMContentLoaded", function(){
 			$("daynumber").innerText = this_date;
 			$("month").innerText = this_month_name_array[this_month];
 			$("day").innerText = this_weekday_name_array[this_weekday];
+			if(showyear){ $("year").innerText = new Date().getFullYear(); }
 
 			if(twelfh == true){
 				if(h >= 12){ h -= 12; tic = "pm "; }else{ tic = "am "; }

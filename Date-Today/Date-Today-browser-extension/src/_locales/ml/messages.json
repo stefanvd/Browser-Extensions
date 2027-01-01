@@ -127,5 +127,7 @@
 "titlebadgedatesystemb":{"message":"day/month"},
 "titlecopydone":{"message":"Current date has been copied in the clipboard"},
 "desremyoutube":{"message":"Subscribe on YouTube"},
-"desremfacebook":{"message":"Recommend this on Facebook"}
+"desremfacebook":{"message":"Recommend this on Facebook"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

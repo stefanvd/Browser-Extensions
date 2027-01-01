@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Основи"},
 "titlestamp":{"message":"друк"},
 "desstamp":{"message":"Показати меню правою кнопкою мишки на друк поточний час і день."},
-"dtstamp":{"message":"Штамп день Сьогодні"}
+"dtstamp":{"message":"Штамп день Сьогодні"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

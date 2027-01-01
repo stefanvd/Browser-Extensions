@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Basisinstellingen"},
 "titlestamp":{"message":"Stempel"},
 "desstamp":{"message":"Toon de rechtermuisknop-menu om de huidige tijd en dag te stempelen."},
-"dtstamp":{"message":"Datum vandaag stempel"}
+"dtstamp":{"message":"Datum vandaag stempel"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

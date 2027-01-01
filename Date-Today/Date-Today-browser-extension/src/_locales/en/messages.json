@@ -188,5 +188,7 @@
 "titlebadgebottom":{"message":"Place month at the bottom"},
 "titlebadgetop":{"message":"Place month on top"},
 "deshidemonth":{"message":"Hide month"},
-"searchplaceholder":{"message":"Search"}
+"searchplaceholder":{"message":"Search"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

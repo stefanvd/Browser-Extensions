@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Notions de base"},
 "titlestamp":{"message":"Timbre"},
 "desstamp":{"message":"Afficher le menu clic droit à l'heure actuelle et la journée de timbres."},
-"dtstamp":{"message":"Horodatage aujourd'hui"}
+"dtstamp":{"message":"Horodatage aujourd'hui"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

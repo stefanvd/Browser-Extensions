@@ -44,5 +44,7 @@
 "basicsettings":{"message":"基礎知識"},
 "titlestamp":{"message":"郵票"},
 "desstamp":{"message":"顯示右擊功能表，以郵票的當前時間和日期。"},
-"dtstamp":{"message":"今天日期戳"}
+"dtstamp":{"message":"今天日期戳"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

@@ -183,5 +183,7 @@
 "permissionalarm":{"message":"This is to get the current date and time at each refresh interval."},
 "titlebadgebottom":{"message":"Place month at the bottom"},
 "titlebadgetop":{"message":"Place month on top"},
-"deshidemonth":{"message":"Hide month"}
+"deshidemonth":{"message":"Hide month"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }

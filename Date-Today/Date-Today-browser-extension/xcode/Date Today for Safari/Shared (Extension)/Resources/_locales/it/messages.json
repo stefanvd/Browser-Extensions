@@ -44,5 +44,7 @@
 "basicsettings":{"message":"Nozioni di base"},
 "titlestamp":{"message":"Timbro"},
 "desstamp":{"message":"Visualizza il menu del tasto destro del mouse per timbrare il tempo corrente e il giorno."},
-"dtstamp":{"message":"Indicatore di data oggi","description":"Date today stamp"}
+"dtstamp":{"message":"Indicatore di data oggi","description":"Date today stamp"},
+"desyear":{"message":"Show the current year in the popup"},
+"lableyear":{"message":"Year"}
 }
