@@ -16,5 +16,4 @@ const linkproductdescription = "https://www.stefanvd.net/project/date-today/brow
 const browsernewtab = "whale://newtab/";
 const browserstore = "https://store.whale.naver.com";
 const linkyoutube = "https://www.youtube.com/@stefanvandamme?sub_confirmation=1";
-const devmode = true;
 const devdonate = false;

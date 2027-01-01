@@ -16,5 +16,4 @@ const linkproductdescription = "https://www.stefanvd.net/project/date-today/brow
 const browsernewtab = "edge://newtab/";
 const browserstore = "https://microsoftedge.microsoft.com";
 const linkyoutube = "https://www.youtube.com/@stefanvandamme?sub_confirmation=1";
-const devmode = true;
 const devdonate = false;

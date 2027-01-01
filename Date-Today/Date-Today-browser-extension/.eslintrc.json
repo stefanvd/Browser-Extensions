@@ -54,7 +54,6 @@
         "browsernewtab": "writable",
         "browserstore": "writable",
         "linkyoutube": "writable",
-        "devmode": "writable",
         "devdonate": "writable",
         "productlink1": "writable",
         "productlink2": "writable",

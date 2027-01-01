@@ -16,5 +16,4 @@ const linkproductdescription = "https://www.stefanvd.net/project/date-today/brow
 const browsernewtab = "opera://newtab/";
 const browserstore = "https://addons.opera.com";
 const linkyoutube = "https://www.youtube.com/@stefanvandamme?sub_confirmation=1";
-const devmode = true;
 const devdonate = false;

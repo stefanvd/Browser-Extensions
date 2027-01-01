@@ -36,6 +36,28 @@ if(typeof importScripts !== "undefined"){
 var twelfh = null, badge = null, lightcolor = null, clockbck = null, colorhours = null, colorminutes = null, clockanalog = null, clocktickpoint = null, colorbackground = null, colordots = null, badgeclock = null, badgedate = null, badgeweek = null, badgemonth = null, badgedatesystema = null, badgedatesystemb = null, textcanvascolor = null, stamptypeA = null, stamptypeB = null, stamptypeC = null, stamptypeD = null, stamptypeE = null, datetoday = null, badgetop = null, badgebottom = null, hidemonth = null, stamptypeF = null;
 var pastetext;
 
+// Register service worker events synchronously so Chrome can wake this worker for them.
+chrome.runtime.onStartup.addListener(function(){
+	ensureClockAlarm();
+	init();
+});
+
+chrome.alarms.onAlarm.addListener(function(alarm){
+	if(alarm.name == "startTime"){
+		init();
+	}
+});
+
+function ensureClockAlarm(){
+	chrome.alarms.get("startTime", function(alarm){
+		if(!alarm || !alarm.periodInMinutes){
+			chrome.alarms.create("startTime", {periodInMinutes: 0.5});
+		}
+	});
+}
+
+ensureClockAlarm();
+
 // Read current value settings
 function init(){
 	chrome.storage.sync.get(["twelfh", "badge", "lightcolor", "clockbck", "colorhours", "colorminutes", "clockanalog", "clocktickpoint", "colorbackground", "colordots", "badgeclock", "badgedate", "badgeweek", "badgemonth", "badgedatesystema", "badgedatesystemb", "textcanvascolor", "stamptypeA", "stamptypeB", "stamptypeC", "stamptypeD", "stamptypeE", "badgetop", "badgebottom", "hidemonth", "stamptypeF"], function(response){
@@ -95,14 +117,6 @@ function init(){
 
 		// analog clock
 		var canvas; var c; var d; var hours; var minutes; var seconds;
-
-		chrome.runtime.onStartup.addListener(function(){
-			startTime();
-		});
-
-		chrome.alarms.onAlarm.addListener(function(){
-			startTime();
-		});
 
 		function drawPen(angle, len, smaller){
 			c.save();
@@ -253,7 +267,6 @@ function init(){
 
 		function startTime(){
 			updateClock(); timestamp();
-			chrome.alarms.create("startTime", {when:Date.now() + 1000});
 		}
 
 		// Date stamp
