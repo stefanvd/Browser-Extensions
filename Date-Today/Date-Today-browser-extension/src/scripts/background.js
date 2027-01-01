@@ -285,21 +285,59 @@ function onClickHandler(info){
 	if(info.menuItemId == contextMenuIds.stamp){
 		chrome.tabs.query({active: true, currentWindow: true}, function(tabs){
 			if(!tabs.length){ return; }
+			var target = {tabId: tabs[0].id};
+			if(typeof info.frameId === "number"){
+				target.frameIds = [info.frameId];
+			}
 			chrome.scripting.executeScript({
-				target: {tabId: tabs[0].id},
+				target: target,
 				func: function(timestamp){
 					var target = document.activeElement;
-					if(!target){ return; }
+					if(!target || !timestamp){ return; }
+
+					function dispatchInput(element){
+						var event;
+						try{
+							event = new InputEvent("input", {bubbles: true, composed: true, inputType: "insertText", data: timestamp});
+						}catch(error){
+							event = new Event("input", {bubbles: true});
+						}
+						element.dispatchEvent(event);
+					}
+
 					if(typeof target.value === "string"){
-						var start = target.selectionStart;
-						var end = target.selectionEnd;
-						if(typeof start === "number" && typeof end === "number"){
-							target.setRangeText(timestamp, start, end, "end");
+						if(typeof target.setRangeText === "function"){
+							try{
+								var start = target.selectionStart;
+								var end = target.selectionEnd;
+								if(typeof start === "number" && typeof end === "number"){
+									target.setRangeText(timestamp, start, end, "end");
+								}else{
+									target.value += timestamp;
+								}
+							}catch(error){
+								target.value += timestamp;
+							}
 						}else{
 							target.value += timestamp;
 						}
-					}else if(target.isContentEditable){
-						document.execCommand("insertText", false, timestamp);
+						dispatchInput(target);
+						return;
+					}
+
+					if(target.isContentEditable){
+						var selection = window.getSelection();
+						if(!selection || !selection.rangeCount){ return; }
+						var range = selection.getRangeAt(0);
+						if(!target.contains(range.commonAncestorContainer)){ return; }
+						range.deleteContents();
+						var textNode = document.createTextNode(timestamp);
+						range.insertNode(textNode);
+						range.setStartAfter(textNode);
+						range.collapse(true);
+						selection.removeAllRanges();
+						selection.addRange(range);
+						dispatchInput(target);
 					}
 				},
 				args: [pastetext]
